@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title,
-  description = 'Una galería de juegos de navegador creados vibecodeando. Juega, descubre y comparte el tuyo.',
+  description = 'Una galería de juegos de navegador creados vibecodeando. Juega y descubre.',
 } = Astro.props;
 
 const fullTitle = title ? `${title} · Vibecade` : 'Vibecade · Juegos hechos vibecodeando';
@@ -41,18 +41,6 @@ const path = Astro.url.pathname;
           <slot name="toolbar" />
           <nav aria-label="Principal">
             {path !== '/' && <a class="nav-link" href="/">Juegos</a>}
-            <a class="btn btn-primary" href="/enviar/">Enviar juego</a>
-            <a class="btn btn-ghost support" href="/apoyar/" aria-current={path === '/apoyar/' ? 'page' : undefined}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 20.5C5 15.5 3 12 3 8.8A4.8 4.8 0 0112 6.5a4.8 4.8 0 019 2.3c0 3.200-2 6.700-9 11.700z"
-                  fill="currentColor"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linejoin="round"></path>
-              </svg>
-              <span>Apoyar</span>
-            </a>
           </nav>
         </div>
       </div>
@@ -136,7 +124,7 @@ const path = Astro.url.pathname;
     transform: rotate(-8deg) scale(1.08);
   }
 
-  /* Todo lo que no es el logo se agrupa a la derecha: buscador, enviar y apoyar. */
+  /* Todo lo que no es el logo se agrupa a la derecha. */
   .actions {
     display: flex;
     flex: 1;
@@ -151,49 +139,6 @@ const path = Astro.url.pathname;
     flex: none;
     align-items: center;
     gap: var(--s-3);
-  }
-
-  .nav-link {
-    margin-right: var(--s-3);
-  }
-
-  .support {
-    border-color: transparent;
-    transition: background-color var(--smooth);
-  }
-
-  .support[aria-current='page'] {
-    background: var(--surface-2);
-  }
-
-  /* Corazón rojo con latido: dos pulsos seguidos y una pausa. */
-  .support svg {
-    color: #ff4d5e;
-    transform-origin: center;
-    animation: latido 1.4s ease-in-out infinite;
-  }
-
-  @keyframes latido {
-    0%,
-    28%,
-    56%,
-    100% {
-      transform: scale(1);
-    }
-
-    14% {
-      transform: scale(1.28);
-    }
-
-    42% {
-      transform: scale(1.18);
-    }
-  }
-
-  nav .btn {
-    min-height: 36px;
-    padding-inline: var(--s-4);
-    border-radius: var(--radius-pill);
   }
 
   .nav-link {
@@ -215,25 +160,8 @@ const path = Astro.url.pathname;
   }
 
   @media (max-width: 640px) {
-    .nav-link,
-    .brand span,
-    .support span {
+    .brand span {
       display: none;
-    }
-
-    /* En móvil "Apoyar" queda como icono; su nombre accesible sigue siendo el texto oculto. */
-    .support span {
-      display: block;
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-
-    nav .support {
-      width: 36px;
-      padding: 0;
     }
   }
 </style>
