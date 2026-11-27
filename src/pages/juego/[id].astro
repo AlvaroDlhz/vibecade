@@ -15,7 +15,8 @@ interface Props {
 }
 
 const { game } = Astro.props;
-const { title, author, authorUrl, description, playUrl, cover, tags, tools, controls, prompt, addedAt } = game.data;
+const { title, author, authorUrl, description, playUrl, cover, banner, tags, tools, controls, prompt, addedAt } =
+  game.data;
 ---
 
 <Layout title={title} description={description}>
@@ -29,7 +30,7 @@ const { title, author, authorUrl, description, playUrl, cover, tags, tools, cont
 
     <div id="player" class="player" data-src={playUrl}>
       <div class="poster">
-        <Cover src={cover} title={title} />
+        <Cover src={banner ?? cover} title={title} />
         <button id="start" class="btn btn-primary start" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
           Jugar {title}

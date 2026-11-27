@@ -2,58 +2,74 @@
 import { getCollection } from 'astro:content';
 import GameCard from '../components/GameCard.astro';
 import Layout from '../layouts/Layout.astro';
+import { normalize } from '../lib/format';
 import { TAGS } from '../lib/tags';
+import '../styles/gallery.css';
 
 const games = (await getCollection('games')).sort(
   (a, b) => b.data.addedAt.getTime() - a.data.addedAt.getTime(),
 );
 const usedTags = TAGS.filter((tag) => games.some((game) => game.data.tags.includes(tag)));
+
+/** Un estante de novedades y uno por categoría; un juego con varias etiquetas sale en varios. */
+const shelves = [
+  { id: 'novedades', title: 'Novedades', games: games.slice(0, 12) },
+  ...usedTags.map((tag) => ({
+    id: normalize(tag),
+    title: tag,
+    games: games.filter((game) => game.data.tags.includes(tag)),
+  })),
+];
+
 ---
 
 <Layout>
-  <section class="container intro">
-    <p class="eyebrow">Galería abierta</p>
-    <h1>Juegos de navegador hechos a puro vibe.</h1>
-    <p class="lead">
-      Cosas pequeñas y jugables que la gente construye conversando con una IA. Abre uno, juega dos minutos y mira con
-      qué prompt nació.
-    </p>
-  </section>
+  <Fragment slot="toolbar">
+    <label class="search">
+      <span class="visually-hidden">Buscar juegos</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+      <input id="buscar" type="search" placeholder="Buscar juegos" autocomplete="off" />
+    </label>
+  </Fragment>
 
-  <section class="container" aria-labelledby="titulo-galeria">
-    <div class="toolbar">
-      <h2 id="titulo-galeria" class="visually-hidden">Todos los juegos</h2>
-      <label class="search">
-        <span class="visually-hidden">Buscar juegos</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
-          <path d="M16.500 16.500L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-        </svg>
-        <input id="buscar" type="search" placeholder="Buscar por título, autor o herramienta" autocomplete="off" />
-      </label>
-      <div class="filters" role="group" aria-label="Filtrar por etiqueta">
-        <button class="chip filter" type="button" data-tag="" aria-pressed="true">Todos</button>
-        {
-          usedTags.map((tag) => (
-            <button class="chip filter" type="button" data-tag={tag} aria-pressed="false">
-              {tag}
-            </button>
-          ))
-        }
-      </div>
-    </div>
-
+  <section class="container gallery" aria-labelledby="titulo-galeria">
+    <h1 id="titulo-galeria" class="visually-hidden">Todos los juegos</h1>
     <p id="conteo" class="count" aria-live="polite">
       {`${games.length} ${games.length === 1 ? 'juego' : 'juegos'}`}
     </p>
 
     {
       games.length > 0 ? (
-        <ul id="galeria" class="grid">
-          {games.map((game) => (
-            <GameCard game={game} />
+        <div id="consola" class="console">
+          {shelves.map((shelf, shelfIndex) => (
+            <section class="shelf" id={`cat-${shelf.id}`} data-shelf={shelf.id} aria-labelledby={`titulo-${shelf.id}`}>
+              <header class="shelf-head">
+                <h2 id={`titulo-${shelf.id}`}>{shelf.title}</h2>
+                <span class="shelf-count">{shelf.games.length}</span>
+                <div class="shelf-nav" hidden>
+                  <button type="button" data-dir="-1" aria-label={`Anteriores de ${shelf.title}`}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <button type="button" data-dir="1" aria-label={`Siguientes de ${shelf.title}`}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </header>
+              <ul class="games">
+                {shelf.games.map((game, index) => (
+                  <GameCard game={game} shelf={shelf.id} selected={shelfIndex === 0 && index === 0} />
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       ) : (
         <div class="empty">
           <h3>Todavía no hay juegos</h3>
@@ -67,8 +83,8 @@ const usedTags = TAGS.filter((tag) => games.some((game) => game.data.tags.includ
 
     <div id="sin-resultados" class="empty" hidden>
       <h3>Nada coincide con tu búsqueda</h3>
-      <p class="muted">Prueba con otra palabra o quita el filtro de etiqueta.</p>
-      <button id="limpiar" class="btn btn-ghost" type="button">Limpiar filtros</button>
+      <p class="muted">Prueba con otra palabra.</p>
+      <button id="limpiar" class="btn btn-ghost" type="button">Limpiar búsqueda</button>
     </div>
   </section>
 </Layout>
@@ -78,146 +94,204 @@ const usedTags = TAGS.filter((tag) => games.some((game) => game.data.tags.includ
 
   const input = document.querySelector<HTMLInputElement>('#buscar');
   const cards = [...document.querySelectorAll<HTMLElement>('[data-game]')];
-  const filters = [...document.querySelectorAll<HTMLButtonElement>('.filter')];
+  const shelves = [...document.querySelectorAll<HTMLElement>('[data-shelf]')];
   const count = document.querySelector<HTMLElement>('#conteo');
   const empty = document.querySelector<HTMLElement>('#sin-resultados');
   const clear = document.querySelector<HTMLButtonElement>('#limpiar');
+  const consoleEl = document.querySelector<HTMLElement>('#consola');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  let activeTag = '';
+  let shownQuery = '';
+  let selected = cards.find((card) => card.classList.contains('is-selected'));
+
+  /** Marca un juego como seleccionado: crece y muestra su título. */
+  function select(card: HTMLElement | undefined, scroll = false): void {
+    if (!card) return;
+    if (scroll) card.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    if (card === selected) return;
+    selected = card;
+    for (const other of cards) other.classList.toggle('is-selected', other === card);
+  }
+
+  /** Filas de carátulas visibles, de arriba abajo. */
+  function visibleRows(): HTMLElement[][] {
+    return shelves
+      .filter((shelf) => !shelf.hidden)
+      .map((shelf) => [...shelf.querySelectorAll<HTMLElement>('[data-game]')].filter((card) => !card.hidden));
+  }
+
+  /** Las flechas de un estante solo aparecen si sus carátulas no caben en pantalla. */
+  function syncShelfNav(): void {
+    for (const shelf of shelves) {
+      const row = shelf.querySelector<HTMLElement>('.games');
+      const nav = shelf.querySelector<HTMLElement>('.shelf-nav');
+      if (row && nav) nav.hidden = row.scrollWidth <= row.clientWidth + 1;
+    }
+  }
+
+  // ----- Búsqueda -----
 
   function apply(): void {
     const query = normalize(input?.value.trim() ?? '');
-    let visible = 0;
+    if (query === shownQuery) return;
+    shownQuery = query;
 
-    for (const card of cards) {
-      const matchesText = !query || (card.dataset.search ?? '').includes(query);
-      const matchesTag = !activeTag || (card.dataset.tags ?? '').split('|').includes(activeTag);
-      const show = matchesText && matchesTag;
-      card.hidden = !show;
-      if (show) visible++;
+    const update = (): void => {
+      const found = new Set<string>();
+      for (const card of cards) {
+        const show = !query || (card.dataset.search ?? '').includes(query);
+        card.hidden = !show;
+        if (show && card.dataset.id) found.add(card.dataset.id);
+      }
+      for (const shelf of shelves) {
+        shelf.hidden = !shelf.querySelector('[data-game]:not([hidden])');
+      }
+      if (count) count.textContent = `${found.size} ${found.size === 1 ? 'juego' : 'juegos'}`;
+      if (empty) empty.hidden = found.size > 0;
+      if (consoleEl) consoleEl.hidden = found.size === 0;
+      if (!selected || selected.hidden) select(visibleRows()[0]?.[0]);
+      syncShelfNav();
+    };
+
+    if ('startViewTransition' in document && !reducedMotion.matches) {
+      // Si llega otra búsqueda antes de terminar, la animación se cancela; el cambio se aplica igual.
+      document.startViewTransition(update).finished.catch(() => undefined);
+    } else {
+      update();
     }
-
-    if (count) count.textContent = `${visible} ${visible === 1 ? 'juego' : 'juegos'}`;
-    if (empty) empty.hidden = visible > 0 || cards.length === 0;
-  }
-
-  function setTag(tag: string): void {
-    activeTag = tag;
-    for (const button of filters) {
-      button.setAttribute('aria-pressed', String(button.dataset.tag === tag));
-    }
-    apply();
   }
 
   input?.addEventListener('input', apply);
-  for (const button of filters) {
-    button.addEventListener('click', () => setTag(button.dataset.tag ?? ''));
-  }
   clear?.addEventListener('click', () => {
     if (input) input.value = '';
-    setTag('');
+    apply();
     input?.focus();
+  });
+
+  window.addEventListener('resize', syncShelfNav);
+  syncShelfNav();
+
+  // ----- Flechas de cada estante -----
+
+  for (const shelf of shelves) {
+    const row = shelf.querySelector<HTMLElement>('.games');
+    for (const button of shelf.querySelectorAll<HTMLButtonElement>('.shelf-nav button')) {
+      button.addEventListener('click', () => {
+        row?.scrollBy({
+          left: Number(button.dataset.dir) * row.clientWidth * 0.8,
+          behavior: reducedMotion.matches ? 'auto' : 'smooth',
+        });
+      });
+    }
+  }
+
+  // ----- Selección: como en una consola, el juego bajo el cursor o con el foco es el seleccionado -----
+
+  for (const card of cards) {
+    card.addEventListener('pointerenter', () => select(card));
+    card.addEventListener('focusin', () => select(card, true));
+  }
+
+  // Cruceta: izquierda/derecha dentro del estante, arriba/abajo entre estantes, Enter abre el juego.
+  const MOVES: Record<string, [number, number]> = {
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0],
+    ArrowUp: [0, -1],
+    ArrowDown: [0, 1],
+  };
+  document.addEventListener('keydown', (event) => {
+    if (event.target instanceof HTMLInputElement || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'Enter' && event.target === document.body && selected && !selected.hidden) {
+      selected.querySelector('a')?.click();
+      return;
+    }
+    const move = MOVES[event.key];
+    const rows = visibleRows();
+    if (!move || rows.length === 0) return;
+
+    let rowIndex = rows.findIndex((row) => selected !== undefined && row.includes(selected));
+    let column = rowIndex < 0 || !selected ? 0 : (rows[rowIndex]?.indexOf(selected) ?? 0);
+    if (rowIndex < 0) rowIndex = 0;
+    else {
+      rowIndex += move[1];
+      column += move[0];
+    }
+    const row = rows[rowIndex];
+    if (!row) return; // Más allá del primer o último estante: la página se desplaza con normalidad.
+    event.preventDefault();
+    const target = row[Math.min(row.length - 1, Math.max(0, column))];
+    target?.querySelector('a')?.focus({ preventScroll: true });
+    select(target, true);
   });
 </script>
 
 <style>
-  .intro {
-    padding-block: var(--s-16) var(--s-12);
-    display: grid;
-    gap: var(--s-4);
-  }
-
-  .intro h1 {
-    font-size: clamp(var(--text-2xl), 6vw, var(--text-3xl));
-    max-width: 18ch;
-    letter-spacing: -0.03em;
-  }
-
-  .lead {
-    max-width: 58ch;
-    color: var(--text-muted);
-    font-size: var(--text-lg);
-    line-height: 1.45;
-  }
-
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-4) var(--s-6);
-  }
-
   .search {
     position: relative;
-    flex: 1 1 280px;
-    max-width: 400px;
+    flex: 0 1 220px;
+    min-width: 0;
+    max-width: 220px;
     color: var(--text-muted);
+    transition:
+      flex-basis var(--smooth),
+      max-width var(--smooth),
+      color var(--smooth);
+  }
+
+  .search:focus-within {
+    flex-basis: 340px;
+    max-width: 340px;
+    color: var(--text);
   }
 
   .search svg {
     position: absolute;
     left: var(--s-3);
     top: 50%;
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     transform: translateY(-50%);
     pointer-events: none;
   }
 
   .search input {
     width: 100%;
-    height: 44px;
-    padding: 0 var(--s-3) 0 40px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
+    height: 36px;
+    padding: 0 var(--s-3) 0 36px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
     background: var(--surface-1);
     color: var(--text);
     font: inherit;
     font-size: var(--text-sm);
+    transition:
+      background-color var(--smooth),
+      border-color var(--smooth);
+  }
+
+  .search input:hover {
+    background: var(--surface-2);
+  }
+
+  /* El borde hace de indicador de foco; sustituye al contorno global. */
+  .search input:focus-visible {
+    outline: none;
+    background: var(--surface-2);
+    border-color: var(--text-muted);
   }
 
   .search input::placeholder {
     color: var(--text-muted);
   }
 
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2);
-  }
-
-  .filter {
-    min-height: 36px;
-    cursor: pointer;
-    transition:
-      background var(--fast),
-      color var(--fast),
-      border-color var(--fast);
-  }
-
-  .filter:hover {
-    color: var(--text);
-    border-color: var(--border-strong);
-  }
-
-  .filter[aria-pressed='true'] {
-    background: var(--text);
-    border-color: var(--text);
-    color: var(--bg);
+  .gallery {
+    padding-top: var(--s-4);
   }
 
   .count {
-    margin-block: var(--s-6) var(--s-4);
+    margin-block: 0 var(--s-4);
     font: 500 var(--text-xs) / 1 var(--font-mono);
     color: var(--text-muted);
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: var(--s-12) var(--s-6);
-    padding: 0;
-    margin: 0;
   }
 
   .empty {

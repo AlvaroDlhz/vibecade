@@ -1,9 +1,10 @@
 {
   "title": "Reflejo",
-  "author": "Equipo VibeStation",
+  "author": "Equipo Vibecade",
   "description": "Cinco rondas para medir tu tiempo de reacción. Espera la señal, pulsa, y no te adelantes.",
   "playUrl": "/games/reflejo/index.html",
   "cover": "/covers/reflejo.svg",
+  "banner": "/banners/reflejo.svg",
   "tags": ["reflejos", "casual"],
   "tools": ["Claude Code"],
   "controls": "Clic, toque o barra espaciadora.",

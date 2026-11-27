@@ -1,9 +1,10 @@
 {
   "title": "Serpentina",
-  "author": "Equipo VibeStation",
+  "author": "Equipo Vibecade",
   "description": "Come, crece y no te muerdas la cola. El tablero no tiene paredes: sales por un lado y entras por el otro.",
   "playUrl": "/games/serpentina/index.html",
   "cover": "/covers/serpentina.svg",
+  "banner": "/banners/serpentina.svg",
   "tags": ["arcade"],
   "tools": ["Claude Code"],
   "controls": "Flechas o W A S D. En móvil, desliza el dedo.",
