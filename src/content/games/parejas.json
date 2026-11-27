@@ -1,0 +1,11 @@
+{
+  "title": "Parejas",
+  "author": "Equipo VibeStation",
+  "description": "Dieciséis cartas, ocho parejas. Encuéntralas todas en el menor número de movimientos.",
+  "playUrl": "/games/parejas/index.html",
+  "cover": "/covers/parejas.svg",
+  "tags": ["puzzle", "casual"],
+  "tools": ["Claude Code"],
+  "controls": "Clic o toque sobre las cartas.",
+  "addedAt": "2026-11-25"
+}

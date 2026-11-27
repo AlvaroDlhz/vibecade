@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reflejo</title>
+<style>
+  html,body{margin:0;height:100%;font:16px system-ui,sans-serif}
+  #pad{width:100%;height:100%;border:0;display:grid;place-content:center;text-align:center;gap:8px;cursor:pointer;
+    background:#12110f;color:#f3efe6;font:inherit;transition:background .08s}
+  #pad.wait{background:#3a1f1a} #pad.now{background:#c8f04a;color:#12110f}
+  h1{margin:0;font-size:clamp(28px,7vw,56px)} p{margin:0;opacity:.75}
+  #rounds{font:600 14px ui-monospace,monospace;letter-spacing:.08em}
+</style>
+<button id="pad"><span id="rounds">RONDA 0 / 5</span><h1 id="big">Reflejo</h1><p id="small">Pulsa para empezar.</p></button>
+<script>
+const pad = document.getElementById('pad'), big = document.getElementById('big'), small = document.getElementById('small'), rounds = document.getElementById('rounds');
+const TOTAL = 5; let state = 'idle', times = [], timer, t0;
+function set(cls, b, s){ pad.className = cls; big.textContent = b; small.textContent = s; rounds.textContent = `RONDA ${Math.min(times.length + (state==='wait'||state==='now' ? 1 : 0), TOTAL)} / ${TOTAL}`; }
+function arm(){ state = 'wait'; set('wait', 'Espera…', 'Pulsa en cuanto cambie el color.'); timer = setTimeout(() => { state = 'now'; t0 = performance.now(); set('now', '¡Ya!', ''); }, 1200 + Math.random()*2600); }
+function press(){
+  if(state === 'idle' || state === 'done'){ times = []; arm(); }
+  else if(state === 'wait'){ clearTimeout(timer); state = 'early'; set('', 'Demasiado pronto', 'Pulsa para repetir la ronda.'); }
+  else if(state === 'early' || state === 'result'){ arm(); }
+  else if(state === 'now'){
+    const ms = Math.round(performance.now() - t0); times.push(ms);
+    if(times.length === TOTAL){ state = 'done'; const avg = Math.round(times.reduce((a,b)=>a+b)/TOTAL); set('', `${avg} ms`, `Media de ${TOTAL} rondas. Mejor: ${Math.min(...times)} ms. Pulsa para repetir.`); }
+    else { state = 'result'; set('', `${ms} ms`, 'Pulsa para la siguiente ronda.'); }
+  }
+}
+pad.addEventListener('pointerdown', e => { e.preventDefault(); press(); });
+addEventListener('keydown', e => { if(e.code === 'Space' && !e.repeat){ e.preventDefault(); press(); } });
+</script>
+</html>

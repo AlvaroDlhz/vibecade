@@ -1,0 +1,39 @@
+---
+/** Portada de un juego; si no tiene imagen, un bloque con su inicial. */
+interface Props {
+  src?: string;
+  title: string;
+}
+
+const { src, title } = Astro.props;
+---
+
+{
+  src ? (
+    <img class="cover-img" src={src} alt="" loading="lazy" decoding="async" />
+  ) : (
+    <div class="cover-fallback" aria-hidden="true">
+      {title.trim().charAt(0).toUpperCase()}
+    </div>
+  )
+}
+
+<style>
+  .cover-img,
+  .cover-fallback {
+    width: 100%;
+    height: 100%;
+  }
+
+  .cover-img {
+    object-fit: cover;
+  }
+
+  .cover-fallback {
+    display: grid;
+    place-items: center;
+    background: var(--surface-2);
+    color: var(--border-strong);
+    font: 700 4rem / 1 var(--font-display);
+  }
+</style>
