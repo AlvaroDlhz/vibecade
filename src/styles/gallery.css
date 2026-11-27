@@ -1,0 +1,158 @@
+/*
+ * Portada con aspecto de biblioteca de consola: un estante horizontal de carátulas
+ * por cada categoría.
+ */
+
+.console[hidden],
+.shelf[hidden] {
+  display: none;
+}
+
+/* ---------- Estantes ---------- */
+
+.shelf + .shelf {
+  margin-top: var(--s-8);
+}
+
+.shelf {
+}
+
+.shelf-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  margin-bottom: 0;
+}
+
+.shelf-head h2 {
+  font-size: var(--text-lg);
+  text-transform: capitalize;
+}
+
+.shelf-count {
+  font: 500 var(--text-xs) / 1 var(--font-mono);
+  color: var(--text-muted);
+}
+
+.shelf-nav {
+  display: flex;
+  gap: var(--s-1);
+  margin-left: auto;
+  align-self: center;
+}
+
+.shelf-nav[hidden] {
+  display: none;
+}
+
+.shelf-nav button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--smooth),
+    color var(--smooth);
+}
+
+.shelf-nav button:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.shelf-nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+.games {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+  /* Margen interior para que la carátula ampliada y su contorno no se recorten. */
+  margin: 0 calc(var(--s-4) * -1);
+  padding: var(--s-4);
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* ---------- Carátulas ---------- */
+
+.card {
+  position: relative;
+  flex: none;
+  width: 150px;
+  min-width: 0;
+  /* Al moverse con el teclado, la carátula no queda tapada por la navbar fija. */
+  scroll-margin-block: 128px var(--s-12);
+}
+
+.card[hidden] {
+  display: none;
+}
+
+
+.card .link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Toda la carátula es clicable con un único enlace. La selección hace de indicador de foco. */
+.card .link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card .link:focus-visible {
+  outline: none;
+}
+
+.card .cover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-1);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition:
+    transform var(--smooth),
+    outline-color var(--smooth);
+}
+
+/* La seleccionada crece con transform: no cambia de tamaño real, así no empuja a las demás
+   carátulas ni a los estantes de debajo. */
+.card.is-selected {
+  z-index: 1;
+}
+
+.card.is-selected .cover {
+  transform: scale(1.06);
+  outline-color: var(--text);
+}
+
+/* El título solo acompaña a la carátula seleccionada. */
+.card h3 {
+  margin-top: var(--s-3);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition:
+    opacity var(--smooth),
+    transform var(--smooth);
+}
+
+.card.is-selected h3 {
+  opacity: 1;
+  transform: translateY(var(--s-2));
+}

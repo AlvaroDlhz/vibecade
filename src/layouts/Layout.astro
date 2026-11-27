@@ -12,7 +12,7 @@ const {
   description = 'Una galería de juegos de navegador creados vibecodeando. Juega, descubre y comparte el tuyo.',
 } = Astro.props;
 
-const fullTitle = title ? `${title} · VibeStation` : 'VibeStation · Juegos hechos vibecodeando';
+const fullTitle = title ? `${title} · Vibecade` : 'Vibecade · Juegos hechos vibecodeando';
 const path = Astro.url.pathname;
 ---
 
@@ -22,40 +22,57 @@ const path = Astro.url.pathname;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#12110f" />
+    <meta name="theme-color" content="#0b1210" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
-    <header class="site-header">
+    <header class="site-header" data-header>
       <div class="container bar">
-        <a class="brand" href="/" aria-label="VibeStation, inicio">
+        <a class="brand" href="/" aria-label="Vibecade, inicio">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="5" fill="var(--accent)"></rect>
             <path d="M7 8l5 9 5-9" fill="none" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
-          <span>VibeStation</span>
+          <span>Vibecade</span>
         </a>
-        <nav aria-label="Principal">
-          <a class="nav-link" href="/" aria-current={path === '/' ? 'page' : undefined}>Juegos</a>
-          <a class="btn btn-primary" href="/enviar/">Enviar juego</a>
-        </nav>
+        <div class="actions">
+          <slot name="toolbar" />
+          <nav aria-label="Principal">
+            {path !== '/' && <a class="nav-link" href="/">Juegos</a>}
+            <a class="btn btn-primary" href="/enviar/">Enviar juego</a>
+            <a class="btn btn-ghost support" href="/apoyar/" aria-current={path === '/apoyar/' ? 'page' : undefined}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 20.5C5 15.5 3 12 3 8.8A4.8 4.8 0 0112 6.5a4.8 4.8 0 019 2.3c0 3.200-2 6.700-9 11.700z"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"></path>
+              </svg>
+              <span>Apoyar</span>
+            </a>
+          </nav>
+        </div>
       </div>
     </header>
 
     <main id="contenido">
       <slot />
     </main>
-
-    <footer class="site-footer">
-      <div class="container foot">
-        <p>VibeStation — juegos de navegador hechos a base de prompts.</p>
-        <a href="/enviar/">¿Hiciste uno? Súbelo</a>
-      </div>
-    </footer>
   </body>
 </html>
+
+<script>
+  // La barra solo se separa del contenido (fondo y línea) cuando hay algo debajo de ella.
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const sync = (): void => {
+    header?.toggleAttribute('data-scrolled', window.scrollY > 4);
+  };
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+</script>
 
 <style>
   .skip {
@@ -74,35 +91,109 @@ const path = Astro.url.pathname;
   }
 
   .site-header {
-    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    view-transition-name: site-header;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color var(--smooth),
+      border-color var(--smooth),
+      backdrop-filter var(--smooth);
+  }
+
+  .site-header[data-scrolled] {
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom-color: var(--border);
   }
 
   .bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--s-4);
-    min-height: 72px;
+    gap: var(--s-2) var(--s-4);
+    min-height: 56px;
+    padding-block: var(--s-2);
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
     gap: var(--s-2);
-    font: 700 var(--text-lg) / 1 var(--font-display);
+    font: 700 var(--text-md) / 1 var(--font-display);
     letter-spacing: -0.02em;
     text-decoration: none;
   }
 
   .brand svg {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
+    transition: transform var(--smooth);
+  }
+
+  .brand:hover svg {
+    transform: rotate(-8deg) scale(1.08);
+  }
+
+  /* Todo lo que no es el logo se agrupa a la derecha: buscador, enviar y apoyar. */
+  .actions {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--s-3);
+    min-width: 0;
   }
 
   nav {
     display: flex;
+    flex: none;
     align-items: center;
-    gap: var(--s-6);
+    gap: var(--s-3);
+  }
+
+  .nav-link {
+    margin-right: var(--s-3);
+  }
+
+  .support {
+    border-color: transparent;
+    transition: background-color var(--smooth);
+  }
+
+  .support[aria-current='page'] {
+    background: var(--surface-2);
+  }
+
+  /* Corazón rojo con latido: dos pulsos seguidos y una pausa. */
+  .support svg {
+    color: #ff4d5e;
+    transform-origin: center;
+    animation: latido 1.4s ease-in-out infinite;
+  }
+
+  @keyframes latido {
+    0%,
+    28%,
+    56%,
+    100% {
+      transform: scale(1);
+    }
+
+    14% {
+      transform: scale(1.28);
+    }
+
+    42% {
+      transform: scale(1.18);
+    }
+  }
+
+  nav .btn {
+    min-height: 36px;
+    padding-inline: var(--s-4);
+    border-radius: var(--radius-pill);
   }
 
   .nav-link {
@@ -111,39 +202,38 @@ const path = Astro.url.pathname;
     color: var(--text-muted);
     text-decoration: none;
     padding: var(--s-3) 0;
+    transition: color var(--smooth);
   }
 
-  .nav-link:hover,
-  .nav-link[aria-current='page'] {
+  .nav-link:hover {
     color: var(--text);
   }
 
   main {
     flex: 1;
+    padding-bottom: var(--s-12);
   }
 
-  .site-footer {
-    border-top: 1px solid var(--border);
-    margin-top: var(--s-16);
-    color: var(--text-muted);
-    font-size: var(--text-sm);
-  }
-
-  .foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--s-2) var(--s-6);
-    padding-block: var(--s-6);
-  }
-
-  .foot a:hover {
-    color: var(--text);
-  }
-
-  @media (max-width: 480px) {
-    .nav-link {
+  @media (max-width: 640px) {
+    .nav-link,
+    .brand span,
+    .support span {
       display: none;
+    }
+
+    /* En móvil "Apoyar" queda como icono; su nombre accesible sigue siendo el texto oculto. */
+    .support span {
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    nav .support {
+      width: 36px;
+      padding: 0;
     }
   }
 </style>

@@ -1,15 +1,18 @@
-/* Tokens: arcade nocturno, cálido y directo. Neutros tintados hacia el ámbar, un solo acento lima. */
+/* Tokens: nocturno, sobrio y directo. Neutros tintados hacia el verde bosque, un solo acento lima. */
 :root {
-  --bg: #12110f;
-  --surface-1: #1b1a17;
-  --surface-2: #262420;
-  --border: #3a372f;
-  --border-strong: #5a5548;
-  --text: #f3efe6;
-  --text-muted: #a8a294;
+  --bg: #0b1210;
+  --bg-top: #0e1a17;
+  --bg-glow: #1a3a31;
+  --bg-glow-2: #12292a;
+  --surface-1: #13201d;
+  --surface-2: #1c2c28;
+  --border: #2a3d38;
+  --border-strong: #47605a;
+  --text: #eef3ef;
+  --text-muted: #9bb0a8;
   --accent: #c8f04a;
   --accent-hover: #d6f772;
-  --accent-ink: #12110f;
+  --accent-ink: #0b1210;
   --danger: #ff8f7d;
   --success: #8fdc9a;
 
@@ -35,9 +38,11 @@
   --s-16: 64px;
 
   --radius: 8px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
   --fast: 140ms ease-out;
-  --page: 1120px;
+  --smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  --page: 1840px;
 
   color-scheme: dark;
 }
@@ -50,9 +55,22 @@
 
 html {
   background: var(--bg);
+  scrollbar-color: var(--border-strong) var(--bg);
   color: var(--text);
   font: var(--text-md) / 1.5 var(--font-body);
   -webkit-text-size-adjust: 100%;
+}
+
+/* Degradado de fondo fijo: no se estira ni se repite por larga que sea la página. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(90% 70% at 12% -10%, var(--bg-glow) 0%, rgb(0 0 0 / 0) 62%),
+    radial-gradient(70% 60% at 105% 105%, var(--bg-glow-2) 0%, rgb(0 0 0 / 0) 58%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 70%);
 }
 
 body {
@@ -94,7 +112,7 @@ img {
   width: 100%;
   max-width: var(--page);
   margin-inline: auto;
-  padding-inline: var(--s-6);
+  padding-inline: clamp(var(--s-4), 3vw, var(--s-12));
 }
 
 .muted {
@@ -177,6 +195,28 @@ img {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Al filtrar, solo se animan las tarjetas: la barra y el resto de la página no parpadean. */
+::view-transition-group(*) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root),
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(root),
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

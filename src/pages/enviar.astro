@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { TAGS } from '../lib/tags';
 ---
 
-<Layout title="Enviar juego" description="Añade tu juego de navegador a la galería de VibeStation.">
+<Layout title="Enviar juego" description="Añade tu juego de navegador a la galería de Vibecade.">
   <div class="container page">
     <header class="head">
       <p class="eyebrow">Enviar juego</p>
@@ -41,7 +41,7 @@ import { TAGS } from '../lib/tags';
         <div class="field">
           <label for="cover">URL de la portada <span class="optional">opcional</span></label>
           <input id="cover" name="cover" type="url" placeholder="https://" inputmode="url" />
-          <p class="hint">Imagen horizontal, proporción 16:10. Sin portada mostramos la inicial del título.</p>
+          <p class="hint">Imagen vertical, proporción 3:4, como la caja de un juego. Sin portada mostramos la inicial del título.</p>
           <p class="error" data-error-for="cover" hidden></p>
         </div>
         <div class="field">
@@ -93,7 +93,7 @@ import { TAGS } from '../lib/tags';
       <h2 id="result-title">Tu ficha está lista</h2>
       <ol class="steps">
         <li>Descarga el archivo <code id="filename"></code>.</li>
-        <li>Colócalo en <code>src/content/games/</code> del repositorio de VibeStation.</li>
+        <li>Colócalo en <code>src/content/games/</code> del repositorio de Vibecade.</li>
         <li>Abre un pull request. Cuando se apruebe, tu juego aparece en la galería.</li>
       </ol>
       <pre><code id="output"></code></pre>
