@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serpentina</title>
+<style>
+  html,body{margin:0;height:100%;background:#12110f;color:#f3efe6;font:16px system-ui,sans-serif;overflow:hidden}
+  body{display:grid;place-items:center}
+  canvas{background:#1b1a17;max-width:100vw;max-height:100vh;touch-action:none}
+  #hud{position:fixed;top:12px;left:16px;font:600 18px ui-monospace,monospace}
+  #msg{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:8px;background:#12110fcc}
+  #msg h1{margin:0;font-size:28px} #msg p{margin:0;color:#a8a294}
+  button{margin-top:12px;justify-self:center;padding:12px 24px;border:0;border-radius:8px;background:#c8f04a;color:#12110f;font:600 16px system-ui;cursor:pointer}
+</style>
+<canvas id="c"></canvas>
+<div id="hud">0</div>
+<div id="msg"><h1>Serpentina</h1><p id="sub">Sin paredes. Solo no te muerdas.</p><button id="go">Jugar</button></div>
+<script>
+const COLS = 24, ROWS = 16;
+const c = document.getElementById('c'), x = c.getContext('2d');
+const hud = document.getElementById('hud'), msg = document.getElementById('msg'), sub = document.getElementById('sub'), go = document.getElementById('go');
+let cell, snake, dir, queue, food, timer, best = 0;
+function resize(){ cell = Math.floor(Math.min(innerWidth/COLS, innerHeight/ROWS)); c.width = COLS*cell; c.height = ROWS*cell; if(snake) draw(); }
+addEventListener('resize', resize);
+function placeFood(){ do { food = {x:Math.floor(Math.random()*COLS), y:Math.floor(Math.random()*ROWS)}; } while(snake.some(s => s.x===food.x && s.y===food.y)); }
+function start(){
+  snake = [{x:8,y:8},{x:7,y:8},{x:6,y:8}]; dir = {x:1,y:0}; queue = []; placeFood();
+  msg.style.display = 'none'; hud.textContent = 0; clearInterval(timer); timer = setInterval(step, 110); draw();
+}
+function step(){
+  const next = queue.shift(); if(next && (next.x !== -dir.x || next.y !== -dir.y)) dir = next;
+  const head = {x:(snake[0].x+dir.x+COLS)%COLS, y:(snake[0].y+dir.y+ROWS)%ROWS};
+  const ate = head.x===food.x && head.y===food.y;
+  if(!ate) snake.pop();
+  if(snake.some(s => s.x===head.x && s.y===head.y)){
+    clearInterval(timer); const score = snake.length-2; best = Math.max(best, score);
+    sub.textContent = `Llegaste a ${score}. Mejor: ${best}.`; go.textContent = 'Otra vez'; msg.style.display = 'grid'; go.focus(); return;
+  }
+  snake.unshift(head); if(ate){ placeFood(); hud.textContent = snake.length-3; }
+  draw();
+}
+function draw(){
+  x.clearRect(0,0,c.width,c.height);
+  x.fillStyle = '#ff7a66'; x.fillRect(food.x*cell+2, food.y*cell+2, cell-4, cell-4);
+  snake.forEach((s,i) => { x.fillStyle = i ? '#c8f04a' : '#f3efe6'; x.fillRect(s.x*cell+1, s.y*cell+1, cell-2, cell-2); });
+}
+const DIRS = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
+function turn(dx,dy){ if(queue.length < 2) queue.push({x:dx,y:dy}); }
+addEventListener('keydown', e => { const d = DIRS[e.key]; if(d){ e.preventDefault(); turn(d[0],d[1]); } });
+let touch;
+c.addEventListener('pointerdown', e => { touch = {x:e.clientX,y:e.clientY}; });
+c.addEventListener('pointerup', e => {
+  if(!touch) return; const dx = e.clientX-touch.x, dy = e.clientY-touch.y; touch = null;
+  if(Math.max(Math.abs(dx),Math.abs(dy)) < 20) return;
+  Math.abs(dx) > Math.abs(dy) ? turn(Math.sign(dx),0) : turn(0,Math.sign(dy));
+});
+go.addEventListener('click', start);
+resize();
+</script>
+</html>

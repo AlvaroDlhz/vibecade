@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Página no encontrada">
+  <div class="container lost">
+    <p class="eyebrow">Error 404</p>
+    <h1>Esta pantalla no existe</h1>
+    <p class="muted">Puede que el juego se haya retirado o que el enlace esté mal escrito.</p>
+    <a class="btn btn-primary" href="/">Ver todos los juegos</a>
+  </div>
+</Layout>
+
+<style>
+  .lost {
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+    padding-block: var(--s-16);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+  }
+
+  .btn {
+    margin-top: var(--s-4);
+  }
+</style>

@@ -1,0 +1,312 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Cover from '../../components/Cover.astro';
+import Layout from '../../layouts/Layout.astro';
+import { formatDate } from '../../lib/format';
+
+export const getStaticPaths = (async () => {
+  const games = await getCollection('games');
+  return games.map((game) => ({ params: { id: game.id }, props: { game } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  game: CollectionEntry<'games'>;
+}
+
+const { game } = Astro.props;
+const { title, author, authorUrl, description, playUrl, cover, tags, tools, controls, prompt, addedAt } = game.data;
+---
+
+<Layout title={title} description={description}>
+  <div class="container page">
+    <a class="back" href="/">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      Todos los juegos
+    </a>
+
+    <div id="player" class="player" data-src={playUrl}>
+      <div class="poster">
+        <Cover src={cover} title={title} />
+        <button id="start" class="btn btn-primary start" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
+          Jugar {title}
+        </button>
+      </div>
+      <p class="loading" hidden>Cargando el juego…</p>
+    </div>
+
+    <div class="actions">
+      <button id="fullscreen" class="btn btn-ghost" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        Pantalla completa
+      </button>
+      <a class="btn btn-ghost" href={playUrl} target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        Abrir en pestaña nueva
+      </a>
+    </div>
+
+    <div class="info">
+      <div class="main">
+        <h1>{title}</h1>
+        <p class="by">
+          por {
+            authorUrl ? (
+              <a href={authorUrl} target="_blank" rel="noopener noreferrer">
+                {author}
+              </a>
+            ) : (
+              author
+            )
+          } · añadido el {formatDate(addedAt)}
+        </p>
+        <p class="desc">{description}</p>
+        {
+          prompt && (
+            <figure class="prompt">
+              <figcaption class="eyebrow">El prompt con el que empezó</figcaption>
+              <blockquote>{prompt}</blockquote>
+            </figure>
+          )
+        }
+      </div>
+
+      <dl class="facts">
+        {
+          controls && (
+            <div>
+              <dt class="eyebrow">Controles</dt>
+              <dd>{controls}</dd>
+            </div>
+          )
+        }
+        <div>
+          <dt class="eyebrow">Hecho con</dt>
+          <dd>{tools.join(', ')}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Etiquetas</dt>
+          <dd class="tags">{tags.map((tag) => <span class="chip">{tag}</span>)}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const player = document.querySelector<HTMLElement>('#player');
+  const start = document.querySelector<HTMLButtonElement>('#start');
+  const fullscreen = document.querySelector<HTMLButtonElement>('#fullscreen');
+
+  function launch(): void {
+    const src = player?.dataset.src;
+    if (!player || !src || player.querySelector('iframe')) return;
+
+    const loading = player.querySelector<HTMLElement>('.loading');
+    const frame = document.createElement('iframe');
+    frame.title = document.querySelector('h1')?.textContent ?? 'Juego';
+    // Los juegos externos son código de terceros: conservan su propio origen (para guardar
+    // partidas) pero no pueden abrir ventanas ni navegar la galería. Los locales están
+    // revisados en el repositorio y no necesitan sandbox.
+    if (!src.startsWith('/')) {
+      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-pointer-lock');
+    }
+    frame.allow = 'fullscreen; gamepad';
+    frame.addEventListener('load', () => {
+      if (loading) loading.hidden = true;
+      frame.focus();
+    });
+    frame.src = src;
+
+    player.querySelector('.poster')?.remove();
+    if (loading) loading.hidden = false;
+    player.append(frame);
+  }
+
+  start?.addEventListener('click', launch);
+
+  if (!document.fullscreenEnabled && fullscreen) fullscreen.hidden = true;
+  fullscreen?.addEventListener('click', () => {
+    launch();
+    void player?.requestFullscreen().then(() => player.querySelector('iframe')?.focus());
+  });
+</script>
+
+<style>
+  .page {
+    padding-top: var(--s-6);
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .back:hover {
+    color: var(--text);
+  }
+
+  .back svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .player {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    max-height: 72vh;
+    width: 100%;
+    margin-top: var(--s-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface-1);
+  }
+
+  .player:fullscreen {
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .player :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .poster {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .poster > :global(:first-child) {
+    position: absolute;
+    inset: 0;
+    opacity: 0.45;
+  }
+
+  .start {
+    position: relative;
+    min-height: 56px;
+    padding-inline: var(--s-8);
+    font-size: var(--text-md);
+  }
+
+  .loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .loading[hidden] {
+    display: none;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-4);
+  }
+
+  .info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: var(--s-12);
+    margin-top: var(--s-12);
+  }
+
+  .main {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    letter-spacing: -0.02em;
+  }
+
+  .by {
+    font: var(--text-sm) / 1.4 var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .desc {
+    max-width: 60ch;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    margin-top: var(--s-2);
+  }
+
+  .prompt {
+    margin: var(--s-6) 0 0;
+    padding-left: var(--s-4);
+    border-left: 2px solid var(--accent);
+    display: grid;
+    gap: var(--s-2);
+    max-width: 60ch;
+  }
+
+  .prompt blockquote {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--s-6);
+    align-content: start;
+    margin: 0;
+  }
+
+  .facts div {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .facts dd {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+
+  @media (max-width: 800px) {
+    .info {
+      grid-template-columns: 1fr;
+      gap: var(--s-8);
+      margin-top: var(--s-8);
+    }
+
+    .player {
+      aspect-ratio: 4 / 5;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+{
+  "title": "Lluvia de Píxeles",
+  "author": "Equipo VibeStation",
+  "description": "Esquiva los bloques que caen cada vez más rápido. Una partida dura lo que aguanten tus nervios.",
+  "playUrl": "/games/lluvia-de-pixeles/index.html",
+  "cover": "/covers/lluvia-de-pixeles.svg",
+  "tags": ["arcade", "acción"],
+  "tools": ["Claude Code"],
+  "controls": "Flechas ← → o A / D. También puedes mover el ratón o el dedo.",
+  "prompt": "Hazme un juego en un solo HTML donde esquivo bloques que caen, que acelere poco a poco y se pueda jugar con teclado y ratón.",
+  "addedAt": "2026-11-27"
+}

@@ -1,0 +1,149 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Una galería de juegos de navegador creados vibecodeando. Juega, descubre y comparte el tuyo.',
+} = Astro.props;
+
+const fullTitle = title ? `${title} · VibeStation` : 'VibeStation · Juegos hechos vibecodeando';
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#12110f" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="container bar">
+        <a class="brand" href="/" aria-label="VibeStation, inicio">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="var(--accent)"></rect>
+            <path d="M7 8l5 9 5-9" fill="none" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>VibeStation</span>
+        </a>
+        <nav aria-label="Principal">
+          <a class="nav-link" href="/" aria-current={path === '/' ? 'page' : undefined}>Juegos</a>
+          <a class="btn btn-primary" href="/enviar/">Enviar juego</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container foot">
+        <p>VibeStation — juegos de navegador hechos a base de prompts.</p>
+        <a href="/enviar/">¿Hiciste uno? Súbelo</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: var(--s-4);
+    top: -100px;
+    padding: var(--s-2) var(--s-4);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: var(--radius);
+    z-index: 10;
+  }
+
+  .skip:focus {
+    top: var(--s-2);
+  }
+
+  .site-header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    min-height: 72px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    font: 700 var(--text-lg) / 1 var(--font-display);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: var(--s-6);
+  }
+
+  .nav-link {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: var(--s-3) 0;
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current='page'] {
+    color: var(--text);
+  }
+
+  main {
+    flex: 1;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: var(--s-16);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-6);
+    padding-block: var(--s-6);
+  }
+
+  .foot a:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 480px) {
+    .nav-link {
+      display: none;
+    }
+  }
+</style>
