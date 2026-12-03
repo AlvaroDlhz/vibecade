@@ -1,0 +1,17 @@
+{
+  "title": "DESTROZA ESPANTAPÁJAROS (Scarecrow Smasher)",
+  "author": "Ant Games",
+  "authorUrl": "https://antgames.ai/es/",
+  "description": "Juego de acción en arena donde solo te mueves: una bola de hierro con cadena gira sola y destroza oleadas de espantapájaros. Elige entre 26 cartas, supera 8 oleadas y vence al Rey Espantapájaros.",
+  "playUrl": "https://antgames.ai/es/play/scarecrow-smasher/",
+  "banner": "/banners/scarecrow-smasher.jpg",
+  "tags": [
+    "acción",
+    "arcade"
+  ],
+  "tools": [
+    "Claude Code"
+  ],
+  "controls": "Ratón, WASD, flechas o táctil para moverte; 1/2/3 para elegir cartas; Espacio para activar tu habilidad.",
+  "addedAt": "2026-12-03"
+}
