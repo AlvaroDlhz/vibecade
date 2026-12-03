@@ -1,0 +1,17 @@
+{
+  "title": "PUENTE A PRUEBA (Bridge Stress Test)",
+  "author": "Ant Games",
+  "authorUrl": "https://antgames.ai/es/",
+  "description": "Simulación física de construcción de puentes y trenes con 60 niveles en 5 líneas. Los colores muestran qué barras se comprimen o estiran y la repetición en cámara lenta muestra qué cedió.",
+  "playUrl": "https://antgames.ai/es/play/bridge-stress-test/",
+  "banner": "/banners/bridge-stress-test.jpg",
+  "tags": [
+    "puzzle",
+    "estrategia"
+  ],
+  "tools": [
+    "Claude Code"
+  ],
+  "controls": "Ratón, teclado, mando o táctil: arrastra de punto a punto para trazar barras, 1-7 para materiales, Enter para lanzar el tren, Tab para colores de esfuerzo.",
+  "addedAt": "2026-12-03"
+}

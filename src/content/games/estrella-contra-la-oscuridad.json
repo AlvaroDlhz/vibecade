@@ -1,0 +1,17 @@
+{
+  "title": "ESTRELLA CONTRA LA OSCURIDAD",
+  "author": "Ant Games",
+  "authorUrl": "https://antgames.ai/es/",
+  "description": "Roguelite espacial tipo survivor: eres una estrella y los mundos en órbita son tus armas. Alinea mundos para disparar rayos, sobrevive a 5 épocas, vence a 5 jefes y juega la partida diaria o modo infinito.",
+  "playUrl": "https://antgames.ai/es/play/star-against-the-dark/",
+  "banner": "/banners/star-against-the-dark.jpg",
+  "tags": [
+    "acción",
+    "arcade"
+  ],
+  "tools": [
+    "Claude Code"
+  ],
+  "controls": "WASD, flechas, ratón, mando o táctil para moverte y acelerar las órbitas; Espacio o clic derecho para Surge; E/Q/Shift para Nova.",
+  "addedAt": "2026-12-03"
+}

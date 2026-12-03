@@ -1,0 +1,17 @@
+{
+  "title": "WARSHIP WORKSHOP",
+  "author": "Ant Games",
+  "authorUrl": "https://antgames.ai/es/",
+  "description": "Juego 3D de construcción de naves y combates automáticos en el espacio. Arma tu nave con 289 piezas y 30 cascos, elige táctica y sube en un ranking de 1,000 puestos.",
+  "playUrl": "https://antgames.ai/es/play/warship-workshop/#play",
+  "banner": "/banners/warship-workshop.jpg",
+  "tags": [
+    "estrategia",
+    "acción"
+  ],
+  "tools": [
+    "Claude Code"
+  ],
+  "controls": "Ratón, teclado o táctil: coloca piezas en el casco, R para girar, M para espejo, TACTIC para la táctica y FIGHT para combatir.",
+  "addedAt": "2026-12-03"
+}
