@@ -22,26 +22,30 @@ const path = Astro.url.pathname;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0b1210" />
+    <meta name="theme-color" content="#0a0a0b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
-    <header class="site-header" data-header>
-      <div class="container bar">
+    <header class="site-header container">
+      <div class="bar">
         <a class="brand" href="/" aria-label="Vibecade, inicio">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" fill="var(--accent)"></rect>
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="var(--accent)"></rect>
             <path d="M7 8l5 9 5-9" fill="none" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
           <span>Vibecade</span>
         </a>
         <div class="actions">
           <slot name="toolbar" />
-          <nav aria-label="Principal">
-            {path !== '/' && <a class="nav-link" href="/">Juegos</a>}
-          </nav>
+          {
+            path !== '/' && (
+              <nav aria-label="Principal">
+                <a class="nav-link" href="/">Juegos</a>
+              </nav>
+            )
+          }
         </div>
       </div>
     </header>
@@ -52,16 +56,6 @@ const path = Astro.url.pathname;
   </body>
 </html>
 
-<script>
-  // La barra solo se separa del contenido (fondo y línea) cuando hay algo debajo de ella.
-  const header = document.querySelector<HTMLElement>('[data-header]');
-  const sync = (): void => {
-    header?.toggleAttribute('data-scrolled', window.scrollY > 4);
-  };
-  sync();
-  window.addEventListener('scroll', sync, { passive: true });
-</script>
-
 <style>
   .skip {
     position: absolute;
@@ -71,38 +65,38 @@ const path = Astro.url.pathname;
     background: var(--accent);
     color: var(--accent-ink);
     border-radius: var(--radius);
-    z-index: 10;
+    z-index: 30;
   }
 
   .skip:focus {
     top: var(--s-2);
   }
 
+  /* Barra flotante: separada de los bordes, acompaña al desplazarse. Los huecos a su
+     alrededor dejan pasar los clics al contenido que queda debajo. */
   .site-header {
     position: sticky;
-    top: 0;
+    top: var(--s-3);
     z-index: 20;
-    view-transition-name: site-header;
-    border-bottom: 1px solid transparent;
-    transition:
-      background-color var(--smooth),
-      border-color var(--smooth),
-      backdrop-filter var(--smooth);
-  }
-
-  .site-header[data-scrolled] {
-    background: color-mix(in srgb, var(--bg) 78%, transparent);
-    backdrop-filter: blur(14px);
-    border-bottom-color: var(--border);
+    margin-top: var(--s-3);
+    pointer-events: none;
   }
 
   .bar {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: var(--s-2) var(--s-4);
+    gap: var(--s-4);
+    /* Más estrecha que el contenido y centrada; en pantallas pequeñas ocupa todo el disponible. */
+    width: max(80%, min(100%, 640px));
+    margin-inline: auto;
     min-height: 56px;
-    padding-block: var(--s-2);
+    padding: 0 var(--s-3) 0 var(--s-4);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+    backdrop-filter: blur(14px);
+    /* Aquí y no en .site-header: en un ancestro anularía el desenfoque. */
+    view-transition-name: site-header;
+    pointer-events: auto;
   }
 
   .brand {
@@ -146,7 +140,7 @@ const path = Astro.url.pathname;
     font-weight: 500;
     color: var(--text-muted);
     text-decoration: none;
-    padding: var(--s-3) 0;
+    padding: var(--s-3);
     transition: color var(--smooth);
   }
 

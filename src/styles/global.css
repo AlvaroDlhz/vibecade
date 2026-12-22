@@ -1,18 +1,18 @@
-/* Tokens: nocturno, sobrio y directo. Neutros tintados hacia el verde bosque, un solo acento lima. */
+/* Tokens: oscuro, sobrio y neutro. Solo grises planos, con el blanco como acento: el color
+   lo ponen los juegos. Sin degradados, bordes ni sombras; las zonas se separan por tono de superficie.
+   Norma de formas: todo es rectangular con las esquinas apenas redondeadas, siempre con --radius;
+   nada de cápsulas ni círculos. */
 :root {
-  --bg: #0b1210;
-  --bg-top: #0e1a17;
-  --bg-glow: #1a3a31;
-  --bg-glow-2: #12292a;
-  --surface-1: #13201d;
-  --surface-2: #1c2c28;
-  --border: #2a3d38;
-  --border-strong: #47605a;
-  --text: #eef3ef;
-  --text-muted: #9bb0a8;
-  --accent: #c8f04a;
-  --accent-hover: #d6f772;
-  --accent-ink: #0b1210;
+  --bg: #0a0a0b;
+  --surface-1: #151517;
+  --surface-2: #1f1f22;
+  --surface-3: #2c2c30;
+  --gray: #68686f;
+  --text: #f2f2f3;
+  --text-muted: #a1a1a8;
+  --accent: #f2f2f3;
+  --accent-hover: #ffffff;
+  --accent-ink: #0a0a0b;
   --danger: #ff8f7d;
   --success: #8fdc9a;
 
@@ -37,9 +37,7 @@
   --s-12: 48px;
   --s-16: 64px;
 
-  --radius: 8px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
+  --radius: 6px;
   --fast: 140ms ease-out;
   --smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
   --page: 1840px;
@@ -55,22 +53,10 @@
 
 html {
   background: var(--bg);
-  scrollbar-color: var(--border-strong) var(--bg);
+  scrollbar-color: var(--gray) var(--bg);
   color: var(--text);
   font: var(--text-md) / 1.5 var(--font-body);
   -webkit-text-size-adjust: 100%;
-}
-
-/* Degradado de fondo fijo: no se estira ni se repite por larga que sea la página. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(90% 70% at 12% -10%, var(--bg-glow) 0%, rgb(0 0 0 / 0) 62%),
-    radial-gradient(70% 60% at 105% 105%, var(--bg-glow-2) 0%, rgb(0 0 0 / 0) 58%),
-    linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 70%);
 }
 
 body {
@@ -134,14 +120,13 @@ img {
   gap: var(--s-2);
   min-height: 44px;
   padding: 0 var(--s-6);
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius);
   font: 600 var(--text-sm) / 1 var(--font-body);
   text-decoration: none;
   cursor: pointer;
   transition:
     background var(--fast),
-    border-color var(--fast),
     transform var(--fast);
 }
 
@@ -165,13 +150,12 @@ img {
 }
 
 .btn-ghost {
-  background: transparent;
-  border-color: var(--border-strong);
+  background: var(--surface-2);
   color: var(--text);
 }
 
 .btn-ghost:hover {
-  background: var(--surface-2);
+  background: var(--surface-3);
 }
 
 /* Chips */
@@ -180,9 +164,8 @@ img {
   align-items: center;
   min-height: 28px;
   padding: 0 var(--s-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: transparent;
+  border-radius: var(--radius);
+  background: var(--surface-2);
   color: var(--text-muted);
   font: 500 var(--text-xs) / 1 var(--font-mono);
   white-space: nowrap;

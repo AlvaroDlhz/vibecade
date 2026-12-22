@@ -255,26 +255,24 @@ const shelves = [
     width: 100%;
     height: 36px;
     padding: 0 var(--s-3) 0 36px;
-    border: 1px solid transparent;
-    border-radius: var(--radius-pill);
-    background: var(--surface-1);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--bg);
     color: var(--text);
     font: inherit;
     font-size: var(--text-sm);
     transition:
-      background-color var(--smooth),
-      border-color var(--smooth);
+      background-color var(--smooth);
   }
 
   .search input:hover {
-    background: var(--surface-2);
+    background: var(--surface-1);
   }
 
-  /* El borde hace de indicador de foco; sustituye al contorno global. */
+  /* El foco se indica con un fondo más claro y el campo ensanchado; sustituye al contorno global. */
   .search input:focus-visible {
     outline: none;
-    background: var(--surface-2);
-    border-color: var(--text-muted);
+    background: var(--surface-3);
   }
 
   .search input::placeholder {
@@ -282,7 +280,7 @@ const shelves = [
   }
 
   .gallery {
-    padding-top: var(--s-4);
+    padding-top: var(--s-6);
   }
 
   .count {
@@ -297,7 +295,7 @@ const shelves = [
     gap: var(--s-2);
     padding: var(--s-16) var(--s-6);
     text-align: center;
-    border: 1px dashed var(--border);
+    background: var(--surface-1);
     border-radius: var(--radius);
   }
 

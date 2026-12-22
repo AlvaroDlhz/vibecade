@@ -51,7 +51,7 @@
   width: 36px;
   height: 36px;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
@@ -74,7 +74,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--s-4);
-  /* Margen interior para que la carátula ampliada y su contorno no se recorten. */
+  /* Margen interior para que la carátula ampliada no se recorte. */
   margin: 0 calc(var(--s-4) * -1);
   padding: var(--s-4);
   list-style: none;
@@ -104,7 +104,7 @@
   text-decoration: none;
 }
 
-/* Toda la carátula es clicable con un único enlace. La selección hace de indicador de foco. */
+/* Toda la carátula es clicable con un único enlace. La selección (tamaño y título) hace de indicador de foco. */
 .card .link::after {
   content: '';
   position: absolute;
@@ -118,14 +118,10 @@
 .card .cover {
   position: relative;
   aspect-ratio: 3 / 4;
-  border-radius: 12px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface-1);
-  outline: 2px solid transparent;
-  outline-offset: 3px;
-  transition:
-    transform var(--smooth),
-    outline-color var(--smooth);
+  transition: transform var(--smooth);
 }
 
 /* La seleccionada crece con transform: no cambia de tamaño real, así no empuja a las demás
@@ -136,7 +132,6 @@
 
 .card.is-selected .cover {
   transform: scale(1.06);
-  outline-color: var(--text);
 }
 
 /* El título solo acompaña a la carátula seleccionada. */
