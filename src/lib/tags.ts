@@ -11,4 +11,7 @@ export const TAGS = [
   'slop',
 ] as const;
 
+/** Pestaña de los juegos del equipo de Vibecade (`original`); no es una categoría. */
+export const ORIGINALS = 'originales';
+
 export type Tag = (typeof TAGS)[number];

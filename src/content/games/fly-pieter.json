@@ -13,6 +13,6 @@
     "Cursor"
   ],
   "controls": "Teclado y ratón.",
-  "featured": true,
+  "carousel": true,
   "addedAt": "2026-12-22"
 }

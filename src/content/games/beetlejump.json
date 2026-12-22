@@ -13,6 +13,6 @@
     "Claude Code"
   ],
   "controls": "Flechas para moverte, espacio para saltar y E para lanzar fuego.",
-  "featured": true,
+  "carousel": true,
   "addedAt": "2026-12-22"
 }

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { normalize } from '../lib/format';
+import { ORIGINALS } from '../lib/tags';
 import Cover from './Cover.astro';
 
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
 }
 
 const { game, selected = false } = Astro.props;
-const { title, author, description, tags, tools, cover } = game.data;
+const { title, author, description, tags, tools, cover, original } = game.data;
 const haystack = normalize([title, author, description, ...tags, ...tools].join(' '));
 ---
 
@@ -19,7 +20,7 @@ const haystack = normalize([title, author, description, ...tags, ...tools].join(
   data-game
   data-id={game.id}
   data-search={haystack}
-  data-tags={tags.join('|')}
+  data-tags={[...(original ? [ORIGINALS] : []), ...tags].join('|')}
   style={`view-transition-name: game-${game.id}`}
 >
   <a href={`/juego/${game.id}/`} class="link">

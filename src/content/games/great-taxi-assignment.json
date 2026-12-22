@@ -14,6 +14,6 @@
     "IA (sin especificar)"
   ],
   "controls": "W A S D o flechas para conducir y espacio para frenar.",
-  "featured": true,
+  "carousel": true,
   "addedAt": "2026-12-22"
 }

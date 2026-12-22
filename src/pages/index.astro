@@ -4,18 +4,22 @@ import Carousel from '../components/Carousel.astro';
 import Friendzz from '../components/Friendzz.astro';
 import GameCard from '../components/GameCard.astro';
 import Layout from '../layouts/Layout.astro';
-import { TAGS } from '../lib/tags';
+import { ORIGINALS, TAGS } from '../lib/tags';
 import '../styles/gallery.css';
 
 const games = (await getCollection('games')).sort(
   (a, b) =>
-    Number(b.data.featured) - Number(a.data.featured) || b.data.addedAt.getTime() - a.data.addedAt.getTime(),
+    Number(b.data.carousel) - Number(a.data.carousel) || b.data.addedAt.getTime() - a.data.addedAt.getTime(),
 );
 /** Las categorías con juegos, y «slop» siempre. */
 const usedTags = TAGS.filter((tag) => tag === 'slop' || games.some((game) => game.data.tags.includes(tag)));
 
-/** Pestañas de la barra de categorías; la primera enseña todos los juegos. */
-const tabs = [{ tag: '', label: 'Todos' }, ...usedTags.map((tag) => ({ tag, label: tag }))];
+/** Pestañas de la barra: todos los juegos, los del equipo de Vibecade y las categorías. */
+const tabs = [
+  { tag: '', label: 'Todos' },
+  { tag: ORIGINALS, label: 'Vibecade Originals' },
+  ...usedTags.map((tag) => ({ tag, label: tag })),
+];
 ---
 
 <Layout>
@@ -77,6 +81,7 @@ const tabs = [{ tag: '', label: 'Todos' }, ...usedTags.map((tag) => ({ tag, labe
 
 <script>
   import { normalize } from '../lib/format';
+  import { ORIGINALS } from '../lib/tags';
 
   const input = document.querySelector<HTMLInputElement>('#buscar');
   const cards = [...document.querySelectorAll<HTMLElement>('[data-game]')];
@@ -213,11 +218,17 @@ const tabs = [{ tag: '', label: 'Todos' }, ...usedTags.map((tag) => ({ tag, labe
       for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.tag === tag));
       if (count) count.textContent = `${found} ${found === 1 ? 'juego' : 'juegos'}`;
       if (empty) empty.hidden = found > 0;
-      if (emptyTitle) emptyTitle.textContent = query ? 'Nada coincide con tu búsqueda' : 'Todavía no hay slop';
+      if (emptyTitle) emptyTitle.textContent = query
+          ? 'Nada coincide con tu búsqueda'
+          : tag === ORIGINALS
+            ? 'Todavía no hay Vibecade Originals'
+            : 'Todavía no hay slop';
       if (emptyText) {
         emptyText.textContent = query
           ? 'Prueba con otra palabra o en otra categoría.'
-          : 'Aquí irán los juegos malos hechos con IA.';
+          : tag === ORIGINALS
+            ? 'Aquí irán los juegos creados por el equipo de Vibecade.'
+            : 'Aquí irán los juegos malos hechos con IA.';
       }
       if (clear) clear.hidden = !query;
       // Al buscar, los resultados ocupan el sitio del carrusel y su fondo se queda detrás.

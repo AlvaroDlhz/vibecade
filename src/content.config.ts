@@ -32,7 +32,9 @@ const games = defineCollection({
     controls: z.string().optional(),
     prompt: z.string().max(400).optional(),
     /** Sale en el carrusel y va primero en la lista. */
-    featured: z.boolean().default(false),
+    carousel: z.boolean().default(false),
+    /** Hecho por el equipo de Vibecade: sale en la pestaña «Vibecade Originals». */
+    original: z.boolean().default(false),
     addedAt: z.coerce.date(),
   }),
 });

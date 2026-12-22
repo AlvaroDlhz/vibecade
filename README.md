@@ -15,7 +15,7 @@ El esquema está en `src/content.config.ts`.
 
 La portada muestra los juegos en una cuadrícula que se filtra con pestañas por categoría, en páginas de 10 filas como mucho (estilos en `src/styles/gallery.css`).
 
-Los juegos no se alojan ni se incrustan aquí: `playUrl` es la página del autor y se abre en una pestaña nueva. Con `featured` un juego sale en el carrusel.
+Los juegos no se alojan ni se incrustan aquí: `playUrl` es la página del autor y se abre en una pestaña nueva. Con `carousel` un juego sale en el carrusel, y con `original` (los del equipo de Vibecade) en la pestaña «Vibecade Originals».
 
 ## Licencia
 

@@ -15,6 +15,6 @@
     "Codex"
   ],
   "controls": "W A S D o flechas, mando o pantalla táctil.",
-  "featured": true,
+  "carousel": true,
   "addedAt": "2026-12-22"
 }
