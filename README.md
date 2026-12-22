@@ -16,3 +16,7 @@ El esquema está en `src/content.config.ts`.
 La portada muestra un estante de carátulas por categoría (estilos en `src/styles/gallery.css`).
 
 Los juegos de muestra viven en `public/games/` y se cargan en un iframe con sandbox.
+
+## Licencia
+
+[MIT](LICENSE)
