@@ -13,7 +13,7 @@ npm run build    # comprueba tipos y genera dist/
 Cada juego es un archivo JSON con una carátula vertical 3:4 (`cover`) y, opcionalmente, una imagen horizontal (`banner`). Es un archivo en `src/content/games/` (el nombre del archivo es su URL: `/juego/<nombre>/`).
 El esquema está en `src/content.config.ts`.
 
-La portada muestra los juegos en una cuadrícula que se filtra con pestañas por categoría (estilos en `src/styles/gallery.css`).
+La portada muestra los juegos en una cuadrícula que se filtra con pestañas por categoría, en páginas de 10 filas como mucho (estilos en `src/styles/gallery.css`).
 
 Los juegos de muestra viven en `public/games/` y se cargan en un iframe con sandbox.
 

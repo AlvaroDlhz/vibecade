@@ -68,6 +68,8 @@ const tabs = [{ tag: '', label: 'Todos' }, ...usedTags.map((tag) => ({ tag, labe
       <button id="limpiar" class="btn btn-ghost" type="button">Limpiar búsqueda</button>
     </div>
 
+    <nav id="paginas" class="pages" aria-label="Páginas de juegos" hidden></nav>
+
     <Friendzz />
   </section>
 </Layout>
@@ -85,10 +87,15 @@ const tabs = [{ tag: '', label: 'Todos' }, ...usedTags.map((tag) => ({ tag, labe
   const clear = document.querySelector<HTMLButtonElement>('#limpiar');
   const carousel = document.querySelector<HTMLElement>('#carrusel');
   const list = document.querySelector<HTMLElement>('#juegos');
+  const pager = document.querySelector<HTMLElement>('#paginas');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let shownQuery = '';
   let shownTag = '';
+  /** Juegos de la categoría y la búsqueda actuales, en todas las páginas. */
+  let matches = cards;
+  let page = 1;
+  let columns = 0;
   let selected = cards.find((card) => card.classList.contains('is-selected'));
 
   /** Marca un juego como seleccionado: crece y muestra su título. */
@@ -112,6 +119,80 @@ const tabs = [{ tag: '', label: 'Todos' }, ...usedTags.map((tag) => ({ tag, labe
     return [...rows.values()];
   }
 
+  // ----- Páginas -----
+
+  /** Filas de juegos por página, como mucho. */
+  const ROWS = 10;
+
+  /** Páginas que se ofrecen: la primera, la última y las vecinas de la actual; 0 es un salto. */
+  function pageList(last: number): number[] {
+    const near = [1, page - 1, page, page + 1, last].filter((n) => n >= 1 && n <= last);
+    const shown = [...new Set(near)].sort((a, b) => a - b);
+    return shown.flatMap((n, i) => {
+      const gap = n - (shown[i - 1] ?? 0);
+      return gap === 1 ? [n] : gap === 2 ? [n - 1, n] : [0, n];
+    });
+  }
+
+  function pageButton(text: string, label: string, target: number, last: number): HTMLButtonElement {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = text;
+    button.setAttribute('aria-label', label);
+    button.disabled = target < 1 || target > last;
+    button.addEventListener('click', () => goTo(target));
+    return button;
+  }
+
+  /** Enseña solo los juegos de la página actual. Cuántos caben en una fila depende de la pantalla. */
+  function paginate(): void {
+    if (!list || !pager) return;
+    list.hidden = matches.length === 0;
+    if (!list.hidden) columns = getComputedStyle(list).gridTemplateColumns.split(' ').length;
+    const size = Math.max(1, columns) * ROWS;
+    const last = Math.max(1, Math.ceil(matches.length / size));
+    page = Math.min(page, last);
+
+    const shown = new Set(matches.slice((page - 1) * size, page * size));
+    for (const card of cards) card.hidden = !shown.has(card);
+    if (!selected || selected.hidden) select(visibleRows()[0]?.[0]);
+
+    pager.hidden = last === 1;
+    pager.replaceChildren(
+      pageButton('‹', 'Página anterior', page - 1, last),
+      ...pageList(last).map((n) => {
+        if (n === 0) {
+          const gap = document.createElement('span');
+          gap.textContent = '…';
+          return gap;
+        }
+        const button = pageButton(String(n), `Página ${n}`, n, last);
+        if (n === page) button.setAttribute('aria-current', 'page');
+        return button;
+      }),
+      pageButton('›', 'Página siguiente', page + 1, last),
+    );
+  }
+
+  /** Cambia de página y vuelve al principio de la lista. */
+  function goTo(target: number): void {
+    page = target;
+    paginate();
+    pager?.querySelector<HTMLElement>('[aria-current]')?.focus({ preventScroll: true });
+    document.querySelector('.filters')?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  }
+
+  // Si al cambiar el ancho caben más o menos juegos por fila, se sigue en la página del primero que se veía.
+  window.addEventListener('resize', () => {
+    if (!list || list.hidden) return;
+    const now = getComputedStyle(list).gridTemplateColumns.split(' ').length;
+    if (now === columns) return;
+    page = Math.floor(((page - 1) * columns) / now) + 1;
+    paginate();
+  });
+
+  paginate();
+
   // ----- Categorías y búsqueda -----
 
   function apply(tag = shownTag): void {
@@ -121,12 +202,13 @@ const tabs = [{ tag: '', label: 'Todos' }, ...usedTags.map((tag) => ({ tag, labe
     shownTag = tag;
 
     const update = (): void => {
-      let found = 0;
-      for (const card of cards) {
-        const inTag = !tag || (card.dataset.tags ?? '').split('|').includes(tag);
-        card.hidden = !inTag || !(card.dataset.search ?? '').includes(query);
-        if (!card.hidden) found += 1;
-      }
+      matches = cards.filter(
+        (card) =>
+          (!tag || (card.dataset.tags ?? '').split('|').includes(tag)) && (card.dataset.search ?? '').includes(query),
+      );
+      const found = matches.length;
+      page = 1;
+      paginate();
       for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.tag === tag));
       if (count) count.textContent = `${found} ${found === 1 ? 'juego' : 'juegos'}`;
       if (empty) empty.hidden = found > 0;
@@ -137,15 +219,15 @@ const tabs = [{ tag: '', label: 'Todos' }, ...usedTags.map((tag) => ({ tag, labe
           : 'Aquí irán los juegos malos hechos con IA.';
       }
       if (clear) clear.hidden = !query;
-      if (list) list.hidden = found === 0;
       // Al buscar, los resultados ocupan el sitio del carrusel.
       if (carousel) carousel.hidden = query !== '';
-      if (!selected || selected.hidden) select(visibleRows()[0]?.[0]);
     };
 
     if ('startViewTransition' in document && !reducedMotion.matches) {
       // Si llega otro cambio antes de terminar, la animación se cancela; el cambio se aplica igual.
-      document.startViewTransition(update).finished.catch(() => undefined);
+      const transition = document.startViewTransition(update);
+      transition.ready.catch(() => undefined);
+      transition.finished.catch(() => undefined);
     } else {
       update();
     }
@@ -265,6 +347,8 @@ const tabs = [{ tag: '', label: 'Todos' }, ...usedTags.map((tag) => ({ tag, labe
     width: var(--bar-width);
     min-height: var(--bar-height);
     margin-inline: auto;
+    /* Al cambiar de página, queda justo debajo de la barra de navegación. */
+    scroll-margin-top: calc(var(--bar-height) + var(--s-6));
   }
 
   .tabs {

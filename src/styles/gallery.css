@@ -83,3 +83,55 @@
   opacity: 1;
   transform: translateY(var(--s-2));
 }
+
+/* ---------- Páginas ---------- */
+
+.pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  width: var(--bar-width);
+  margin: var(--s-8) auto 0;
+}
+
+.pages[hidden] {
+  display: none;
+}
+
+.pages button,
+.pages span {
+  display: grid;
+  place-items: center;
+  /* En pantallas estrechas encogen para caber en una línea. */
+  flex: 0 1 40px;
+  min-width: 0;
+  height: 44px;
+  color: var(--text-muted);
+  font: 500 var(--text-sm) / 1 var(--font-body);
+}
+
+.pages button {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--smooth),
+    color var(--smooth);
+}
+
+.pages button:hover {
+  color: var(--text);
+}
+
+.pages button[aria-current] {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.pages button:disabled {
+  color: var(--surface-3);
+  cursor: default;
+}
