@@ -129,8 +129,17 @@ const slotOf = (index: number): number => (index > panels.length / 2 ? index - p
     overflow-x: clip;
   }
 
-  .hero[hidden] {
-    display: none;
+  /* Al buscar, el fondo se queda como está, detrás de los resultados, que suben a ocupar el sitio
+     de las carátulas. */
+  .hero.is-searching {
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+  }
+
+  .is-searching .ring {
+    visibility: hidden;
   }
 
   /* Sube por detrás de la barra flotante hasta el borde de la página: su altura más los dos

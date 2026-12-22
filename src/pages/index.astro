@@ -219,8 +219,8 @@ const tabs = [{ tag: '', label: 'Todos' }, ...usedTags.map((tag) => ({ tag, labe
           : 'Aquí irán los juegos malos hechos con IA.';
       }
       if (clear) clear.hidden = !query;
-      // Al buscar, los resultados ocupan el sitio del carrusel.
-      if (carousel) carousel.hidden = query !== '';
+      // Al buscar, los resultados ocupan el sitio del carrusel y su fondo se queda detrás.
+      carousel?.classList.toggle('is-searching', query !== '');
     };
 
     if ('startViewTransition' in document && !reducedMotion.matches) {
