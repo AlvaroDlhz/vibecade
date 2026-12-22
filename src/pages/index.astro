@@ -231,19 +231,12 @@ const shelves = [
 <style>
   .search {
     position: relative;
-    flex: 0 1 220px;
-    min-width: 0;
-    max-width: 220px;
+    display: block;
     color: var(--text-muted);
-    transition:
-      flex-basis var(--smooth),
-      max-width var(--smooth),
-      color var(--smooth);
+    transition: color var(--smooth);
   }
 
   .search:focus-within {
-    flex-basis: 340px;
-    max-width: 340px;
     color: var(--text);
   }
 
@@ -275,7 +268,7 @@ const shelves = [
     background: var(--surface-1);
   }
 
-  /* El foco se indica con un fondo más claro y el campo ensanchado; sustituye al contorno global. */
+  /* El foco se indica con un fondo más claro; sustituye al contorno global. */
   .search input:focus-visible {
     outline: none;
     background: var(--surface-3);

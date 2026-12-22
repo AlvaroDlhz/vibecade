@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Acerca de" description="Qué es Vibecade, quién la hace y de dónde salen sus juegos.">
+  <article class="container page">
+    <h1>Acerca de Vibecade</h1>
+    <p class="lead">
+      Vibecade es una galería de juegos de navegador creados con ayuda de la IA. Se abren y se juegan al momento, sin
+      instalar nada.
+    </p>
+
+    <section>
+      <h2>Los juegos</h2>
+      <p>
+        Cada juego tiene su ficha, con sus controles, las herramientas con las que se hizo y, cuando se conoce, el prompt
+        con el que empezó.
+      </p>
+    </section>
+
+    <section>
+      <h2>El proyecto</h2>
+      <p>
+        Lo hace <a href="https://github.com/AlvaroDlhz" target="_blank" rel="noopener noreferrer">Alvaro</a>. El código es
+        abierto, con licencia MIT, y está en{' '}
+        <a href="https://github.com/AlvaroDlhz/vibecade" target="_blank" rel="noopener noreferrer">GitHub</a>. Si te gusta,
+        puedes <a href="https://github.com/sponsors/AlvaroDlhz" target="_blank" rel="noopener noreferrer">patrocinarlo</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Las ilustraciones</h2>
+      <p>
+        Las carátulas actuales son de{' '}
+        <a href="https://www.davidrevoy.com" target="_blank" rel="noopener noreferrer">David Revoy</a>, con licencia{' '}
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. La
+        ficha de cada juego enlaza a la obra original.
+      </p>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .page {
+    display: grid;
+    gap: var(--s-8);
+    max-width: 720px;
+    padding-top: var(--s-16);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    margin-bottom: var(--s-2);
+    font-size: var(--text-lg);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+  }
+
+  section p {
+    color: var(--text-muted);
+  }
+
+  section a {
+    color: var(--text);
+  }
+</style>

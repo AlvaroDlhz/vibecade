@@ -37,16 +37,24 @@ const path = Astro.url.pathname;
           </svg>
           <span>Vibecade</span>
         </a>
-        <div class="actions">
+        <div class="middle">
           <slot name="toolbar" />
-          {
-            path !== '/' && (
-              <nav aria-label="Principal">
-                <a class="nav-link" href="/">Juegos</a>
-              </nav>
-            )
-          }
         </div>
+        <nav aria-label="Principal" data-menu>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="opciones" aria-label="Menú">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </button>
+          <ul id="opciones" class="options">
+            <li>
+              <a href="/acerca/" aria-current={path.startsWith('/acerca') ? 'page' : undefined}>Acerca de</a>
+            </li>
+            <li>
+              <a href="https://github.com/sponsors/AlvaroDlhz" target="_blank" rel="noopener noreferrer">Patrocinar</a>
+            </li>
+          </ul>
+        </nav>
       </div>
     </header>
 
@@ -64,6 +72,24 @@ const path = Astro.url.pathname;
   };
   sync();
   window.addEventListener('scroll', sync, { passive: true });
+
+  // En pantallas pequeñas las opciones se despliegan desde un botón.
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const toggle = menu?.querySelector('button');
+  const setOpen = (open: boolean): void => toggle?.setAttribute('aria-expanded', String(open));
+  const isOpen = (): boolean => toggle?.getAttribute('aria-expanded') === 'true';
+  toggle?.addEventListener('click', () => setOpen(!isOpen()));
+  document.addEventListener('pointerdown', (event) => {
+    if (event.target instanceof Node && !menu?.contains(event.target)) setOpen(false);
+  });
+  menu?.addEventListener('focusout', (event) => {
+    if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    toggle?.focus();
+  });
 </script>
 
 <style>
@@ -92,15 +118,18 @@ const path = Astro.url.pathname;
     pointer-events: none;
   }
 
+  /* Logo, buscador y opciones: las columnas de los lados miden lo mismo, así que el buscador
+     queda siempre en el centro exacto. */
   .bar {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 340px) 1fr;
     align-items: center;
     gap: var(--s-4);
     /* Más estrecha que el contenido y centrada; en pantallas pequeñas ocupa todo el disponible. */
     width: max(80%, min(100%, 640px));
     margin-inline: auto;
     min-height: 56px;
-    padding: 0 var(--s-3) 0 var(--s-4);
+    padding-inline: var(--s-4);
     border-radius: var(--radius);
     transition:
       background-color var(--smooth),
@@ -116,6 +145,7 @@ const path = Astro.url.pathname;
   }
 
   .brand {
+    justify-self: start;
     display: inline-flex;
     align-items: center;
     gap: var(--s-2);
@@ -134,34 +164,52 @@ const path = Astro.url.pathname;
     transform: rotate(-8deg) scale(1.08);
   }
 
-  /* Todo lo que no es el logo se agrupa a la derecha. */
-  .actions {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: flex-end;
-    gap: var(--s-3);
-    min-width: 0;
-  }
-
   nav {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: var(--s-3);
+    position: relative;
+    justify-self: end;
   }
 
-  .nav-link {
+  .options {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .options a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--s-3);
     font-size: var(--text-sm);
     font-weight: 500;
     color: var(--text-muted);
     text-decoration: none;
-    padding: var(--s-3);
+    white-space: nowrap;
     transition: color var(--smooth);
   }
 
-  .nav-link:hover {
+  .options a:hover,
+  .options a[aria-current='page'] {
     color: var(--text);
+  }
+
+  .menu-toggle {
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .menu-toggle svg {
+    width: 20px;
+    height: 20px;
   }
 
   main {
@@ -170,8 +218,37 @@ const path = Astro.url.pathname;
   }
 
   @media (max-width: 640px) {
+    .bar {
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      gap: var(--s-2);
+      padding-inline: var(--s-2);
+    }
+
+    .brand {
+      justify-self: center;
+    }
+
     .brand span {
       display: none;
+    }
+
+    .menu-toggle {
+      display: grid;
+    }
+
+    .options {
+      position: absolute;
+      top: calc(100% + var(--s-3));
+      right: calc(var(--s-2) * -1);
+      display: none;
+      min-width: 180px;
+      padding: var(--s-2);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .menu-toggle[aria-expanded='true'] + .options {
+      display: grid;
     }
   }
 </style>
