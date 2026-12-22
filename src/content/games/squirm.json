@@ -1,0 +1,17 @@
+{
+  "title": "Squirm",
+  "author": "Farzin Mirzaie",
+  "authorUrl": "https://github.com/farzinmirzaie",
+  "description": "Guía a un gusano por el jardín y llega a la madriguera con la longitud exacta que pide el cartel.",
+  "playUrl": "https://farzinmirzaie.github.io/squirm/",
+  "cover": "/covers/squirm.webp",
+  "banner": "/banners/squirm.webp",
+  "tags": [
+    "puzzle"
+  ],
+  "tools": [
+    "Claude"
+  ],
+  "controls": "Flechas, W A S D o deslizar el dedo.",
+  "addedAt": "2026-12-22"
+}

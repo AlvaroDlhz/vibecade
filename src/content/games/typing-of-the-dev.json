@@ -1,0 +1,17 @@
+{
+  "title": "Typing of the Dev",
+  "author": "Stéphane Cottin",
+  "authorUrl": "https://github.com/stephanecot",
+  "description": "Los bugs se han escapado del backlog. Teclea sus palabras para aplastarlos antes de que lleguen a producción.",
+  "playUrl": "https://stephanecot.github.io/typing-of-the-dev/",
+  "cover": "/covers/typing-of-the-dev.webp",
+  "banner": "/banners/typing-of-the-dev.webp",
+  "tags": [
+    "reflejos"
+  ],
+  "tools": [
+    "Claude Fable 5"
+  ],
+  "controls": "Teclado. L cambia el idioma.",
+  "addedAt": "2026-12-22"
+}

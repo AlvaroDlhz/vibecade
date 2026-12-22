@@ -1,0 +1,18 @@
+{
+  "title": "fly.pieter.com",
+  "author": "Pieter Levels",
+  "authorUrl": "https://levels.io",
+  "description": "El simulador de vuelo multijugador que puso de moda el vibe coding: despega, explora y derriba a otros pilotos.",
+  "playUrl": "https://fly.pieter.com/",
+  "cover": "/covers/fly-pieter.webp",
+  "banner": "/banners/fly-pieter.webp",
+  "tags": [
+    "acción"
+  ],
+  "tools": [
+    "Cursor"
+  ],
+  "controls": "Teclado y ratón.",
+  "featured": true,
+  "addedAt": "2026-12-22"
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Kansō",
+  "author": "mrsukeruton",
+  "authorUrl": "https://x.com/mrsukeruton",
+  "description": "Cultiva bonsáis en escenas tranquilas. Premio al juego más zen de la Vibe Jam 2026.",
+  "playUrl": "https://www.kansogame.com",
+  "cover": "/covers/kanso.webp",
+  "banner": "/banners/kanso.webp",
+  "tags": [
+    "casual"
+  ],
+  "tools": [
+    "Codex",
+    "GPT 5.5",
+    "Claude Opus 4.7",
+    "Suno"
+  ],
+  "addedAt": "2026-12-22"
+}

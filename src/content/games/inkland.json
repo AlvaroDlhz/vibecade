@@ -1,0 +1,18 @@
+{
+  "title": "Inkland",
+  "author": "Ajay Ram",
+  "authorUrl": "https://github.com/ajayramxai",
+  "description": "Sal de tu terreno, dibuja un lazo y vuelve a casa: lo que rodees es tuyo, si nadie te corta antes.",
+  "playUrl": "https://ajayramxai.github.io/browser-games/inkland/",
+  "cover": "/covers/inkland.webp",
+  "banner": "/banners/inkland.webp",
+  "tags": [
+    "arcade",
+    "casual"
+  ],
+  "tools": [
+    "Claude Code"
+  ],
+  "controls": "Ratón, W A S D, flechas o pantalla táctil. Espacio para acelerar.",
+  "addedAt": "2026-12-22"
+}

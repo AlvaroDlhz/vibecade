@@ -1,0 +1,18 @@
+{
+  "title": "Battle Drones",
+  "author": "Simon Willison",
+  "authorUrl": "https://simonwillison.net",
+  "description": "Extrae chatarra, monta tu enjambre de drones y destruye el cuartel enemigo en un juego de estrategia en tiempo real.",
+  "playUrl": "https://simonw.github.io/battledrones/",
+  "cover": "/covers/battle-drones.webp",
+  "banner": "/banners/battle-drones.webp",
+  "tags": [
+    "estrategia"
+  ],
+  "tools": [
+    "Claude Code"
+  ],
+  "controls": "Ratón o pantalla táctil.",
+  "featured": true,
+  "addedAt": "2026-12-22"
+}

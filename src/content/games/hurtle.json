@@ -1,0 +1,19 @@
+{
+  "title": "Hurtle",
+  "author": "Nathan",
+  "authorUrl": "https://news.ycombinator.com/user?id=novlrdotcom",
+  "description": "Lánzate cuesta abajo a toda velocidad entre rascacielos. Hay una pista nueva cada día.",
+  "playUrl": "https://hurtle.site/",
+  "cover": "/covers/hurtle.webp",
+  "banner": "/banners/hurtle.webp",
+  "tags": [
+    "reflejos",
+    "arcade"
+  ],
+  "tools": [
+    "Claude Opus 5"
+  ],
+  "controls": "Flechas o A y D; en móvil, arrastra el dedo.",
+  "featured": true,
+  "addedAt": "2026-12-22"
+}

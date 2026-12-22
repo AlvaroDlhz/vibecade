@@ -1,0 +1,19 @@
+{
+  "title": "The Great Taxi Assignment",
+  "author": "TomasBencko",
+  "authorUrl": "https://x.com/TomasBencko",
+  "description": "Recoge pasajeros y llévalos a su destino por una ciudad ochentera. Ganador de la Vibe Jam 2025.",
+  "playUrl": "https://great-taxi-assignment.netlify.app",
+  "cover": "/covers/great-taxi-assignment.webp",
+  "banner": "/banners/great-taxi-assignment.webp",
+  "tags": [
+    "arcade",
+    "casual"
+  ],
+  "tools": [
+    "IA (sin especificar)"
+  ],
+  "controls": "W A S D o flechas para conducir y espacio para frenar.",
+  "featured": true,
+  "addedAt": "2026-12-22"
+}

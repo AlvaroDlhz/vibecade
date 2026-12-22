@@ -1,0 +1,18 @@
+{
+  "title": "BeetleJump",
+  "author": "assentorp",
+  "authorUrl": "https://x.com/assentorp",
+  "description": "Escarabajos que trepan de hoja en hoja hasta la cima, en compañía de otros jugadores. Una caída y a empezar.",
+  "playUrl": "https://beetlejump.com",
+  "cover": "/covers/beetlejump.webp",
+  "banner": "/banners/beetlejump.webp",
+  "tags": [
+    "plataformas"
+  ],
+  "tools": [
+    "Claude Code"
+  ],
+  "controls": "Flechas para moverte, espacio para saltar y E para lanzar fuego.",
+  "featured": true,
+  "addedAt": "2026-12-22"
+}

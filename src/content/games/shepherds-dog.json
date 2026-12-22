@@ -1,0 +1,18 @@
+{
+  "title": "Shepherd's Dog",
+  "author": "Koen van Gilst",
+  "authorUrl": "https://koenvangilst.nl",
+  "description": "Eres el perro pastor: rodea el rebaño y mételo en el redil antes de que anochezca. Diez niveles.",
+  "playUrl": "https://vnglst.github.io/when-ai-fails/shepards-dog/claude-fable-5/index.html",
+  "cover": "/covers/shepherds-dog.webp",
+  "banner": "/banners/shepherds-dog.webp",
+  "tags": [
+    "casual",
+    "estrategia"
+  ],
+  "tools": [
+    "Claude Fable 5"
+  ],
+  "controls": "Mueve el ratón para guiar al perro y haz clic para ladrar.",
+  "addedAt": "2026-12-22"
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Afterstep",
+  "author": "Erik Pahor",
+  "authorUrl": "https://github.com/MuteMuty",
+  "description": "Un eco repite tus pasos con retraso y te sujeta las puertas. Un puzle nuevo cada día.",
+  "playUrl": "https://afterstep.brightloopapps.com/",
+  "cover": "/covers/afterstep.webp",
+  "banner": "/banners/afterstep.webp",
+  "tags": [
+    "puzzle"
+  ],
+  "tools": [
+    "Claude Code"
+  ],
+  "controls": "Flechas o W A S D, espacio para esperar y Z para deshacer.",
+  "addedAt": "2026-12-22"
+}

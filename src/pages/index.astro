@@ -8,7 +8,8 @@ import { TAGS } from '../lib/tags';
 import '../styles/gallery.css';
 
 const games = (await getCollection('games')).sort(
-  (a, b) => b.data.addedAt.getTime() - a.data.addedAt.getTime(),
+  (a, b) =>
+    Number(b.data.featured) - Number(a.data.featured) || b.data.addedAt.getTime() - a.data.addedAt.getTime(),
 );
 /** Las categorías con juegos, y «slop» siempre. */
 const usedTags = TAGS.filter((tag) => tag === 'slop' || games.some((game) => game.data.tags.includes(tag)));

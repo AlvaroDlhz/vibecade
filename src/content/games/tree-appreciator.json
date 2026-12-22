@@ -1,0 +1,18 @@
+{
+  "title": "Tree Appreciator",
+  "author": "Simon Willison",
+  "authorUrl": "https://simonwillison.net",
+  "description": "Dos árboles casi idénticos crecen de la misma semilla. Gíralos y encuentra en qué se diferencian.",
+  "playUrl": "https://tools.simonwillison.net/tree-appreciator",
+  "cover": "/covers/tree-appreciator.webp",
+  "banner": "/banners/tree-appreciator.webp",
+  "tags": [
+    "puzzle",
+    "casual"
+  ],
+  "tools": [
+    "Claude"
+  ],
+  "controls": "Arrastra para girar, rueda o pellizco para acercar y toca las diferencias.",
+  "addedAt": "2026-12-22"
+}

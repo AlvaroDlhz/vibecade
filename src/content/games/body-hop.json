@@ -1,0 +1,17 @@
+{
+  "title": "Body Hop",
+  "author": "Vladimir Li",
+  "authorUrl": "https://github.com/VladimirLi",
+  "description": "Salta de un cuerpo a otro: cada uno ve un solo color, y solo lo que ve es real. 18 niveles.",
+  "playUrl": "https://vladimirli.github.io/game-off-2026/",
+  "cover": "/covers/body-hop.webp",
+  "banner": "/banners/body-hop.webp",
+  "tags": [
+    "puzzle"
+  ],
+  "tools": [
+    "Claude"
+  ],
+  "controls": "Teclado o pantalla táctil.",
+  "addedAt": "2026-12-22"
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Coinkeep",
+  "author": "Pablo Fernández",
+  "authorUrl": "https://github.com/pablitofernandez",
+  "description": "Defiende el castillo: recoge monedas y colócate en las parcelas para levantar torres contra los zombis.",
+  "playUrl": "https://pablitofernandez.github.io/coinkeep/",
+  "cover": "/covers/coinkeep.webp",
+  "banner": "/banners/coinkeep.webp",
+  "tags": [
+    "estrategia",
+    "acción"
+  ],
+  "tools": [
+    "Claude Opus 5.5"
+  ],
+  "controls": "W A S D, flechas o arrastrar.",
+  "featured": true,
+  "addedAt": "2026-12-22"
+}

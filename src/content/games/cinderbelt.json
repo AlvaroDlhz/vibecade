@@ -1,0 +1,25 @@
+{
+  "title": "Cinderbelt",
+  "author": "amoreo140",
+  "authorUrl": "https://github.com/amoreo140",
+  "description": "Extrae minerales, comercia, lucha contra piratas y construye tu nave pieza a pieza.",
+  "playUrl": "https://amoreo140.github.io/cinderbelt/",
+  "cover": "/covers/cinderbelt.webp",
+  "banner": "/banners/cinderbelt.webp",
+  "artCredit": {
+    "title": "Cinderbelt",
+    "author": "amoreo140",
+    "url": "https://github.com/amoreo140/cinderbelt",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "tags": [
+    "acción",
+    "estrategia"
+  ],
+  "tools": [
+    "Claude Code"
+  ],
+  "featured": true,
+  "addedAt": "2026-12-22"
+}

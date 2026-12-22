@@ -1,0 +1,20 @@
+{
+  "title": "Blockzilla",
+  "author": "markfersh",
+  "authorUrl": "https://x.com/markfersh",
+  "description": "Por fin eres el malo: un monstruo gigante que arrasa Nueva York y desarrolla poderes nuevos.",
+  "playUrl": "https://www.blockzilla.io",
+  "cover": "/covers/blockzilla.webp",
+  "banner": "/banners/blockzilla.webp",
+  "tags": [
+    "acción"
+  ],
+  "tools": [
+    "Claude Code",
+    "Cursor",
+    "ElevenLabs"
+  ],
+  "controls": "Arrastra para moverte.",
+  "featured": true,
+  "addedAt": "2026-12-22"
+}

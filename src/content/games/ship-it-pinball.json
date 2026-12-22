@@ -1,0 +1,18 @@
+{
+  "title": "SHIP IT! Pinball",
+  "author": "Interesting Labs",
+  "authorUrl": "https://github.com/interesting-labs",
+  "description": "Un salón con tres mesas de pinball que se ríen de programar con IA a base de aceptarlo todo.",
+  "playUrl": "https://shipit-pinball.pages.dev/",
+  "cover": "/covers/ship-it-pinball.webp",
+  "banner": "/banners/ship-it-pinball.webp",
+  "tags": [
+    "arcade"
+  ],
+  "tools": [
+    "Claude Opus 5.5"
+  ],
+  "controls": "Flechas para las palas, espacio para lanzar y P para pausar.",
+  "featured": true,
+  "addedAt": "2026-12-22"
+}

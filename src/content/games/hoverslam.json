@@ -1,0 +1,17 @@
+{
+  "title": "Hoverslam",
+  "author": "Rushil Bhor",
+  "authorUrl": "https://github.com/rushilbh27",
+  "description": "Un cohete cae a 140 metros por segundo y solo tienes un encendido para posarlo en una plataforma en el mar.",
+  "playUrl": "https://hoverslam.vercel.app/",
+  "cover": "/covers/hoverslam.webp",
+  "banner": "/banners/hoverslam.webp",
+  "tags": [
+    "reflejos"
+  ],
+  "tools": [
+    "Claude"
+  ],
+  "controls": "Espacio, flechas y R para repetir.",
+  "addedAt": "2026-12-22"
+}

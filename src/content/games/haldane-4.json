@@ -1,0 +1,17 @@
+{
+  "title": "HALDANE-4",
+  "author": "denisbondare",
+  "authorUrl": "https://x.com/denisbondare",
+  "description": "Terror en ASCII: bajas en solitario bajo la plataforma de hielo antártica. Premio al más original de la Vibe Jam 2026.",
+  "playUrl": "https://haldane4.denisbondare.com",
+  "cover": "/covers/haldane-4.webp",
+  "banner": "/banners/haldane-4.webp",
+  "tags": [
+    "experimental"
+  ],
+  "tools": [
+    "Cursor"
+  ],
+  "controls": "W A S D para avanzar, ratón para girar, espacio para la luz.",
+  "addedAt": "2026-12-22"
+}

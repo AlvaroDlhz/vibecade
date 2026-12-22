@@ -1,0 +1,20 @@
+{
+  "title": "Tiny Skies",
+  "author": "dannylimanseta",
+  "authorUrl": "https://x.com/dannylimanseta",
+  "description": "Explora en avioneta un mundo diminuto amenazado por el apocalipsis. Premio al juego más pulido de la Vibe Jam 2026.",
+  "playUrl": "https://tinyskies.vercel.app",
+  "cover": "/covers/tiny-skies.webp",
+  "banner": "/banners/tiny-skies.webp",
+  "tags": [
+    "casual"
+  ],
+  "tools": [
+    "Cursor",
+    "Suno",
+    "ElevenLabs",
+    "Tripo3D"
+  ],
+  "featured": true,
+  "addedAt": "2026-12-22"
+}

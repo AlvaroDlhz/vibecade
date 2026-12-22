@@ -1,0 +1,18 @@
+{
+  "title": "Pulsebreak",
+  "author": "Ajay Ram",
+  "authorUrl": "https://github.com/ajayramxai",
+  "description": "Sobrevive a oleadas de enemigos de neón, elige mejoras y enfréntate a un jefe cada cinco niveles.",
+  "playUrl": "https://ajayramxai.github.io/browser-games/pulsebreak/",
+  "cover": "/covers/pulsebreak.webp",
+  "banner": "/banners/pulsebreak.webp",
+  "tags": [
+    "arcade",
+    "acción"
+  ],
+  "tools": [
+    "Claude Code"
+  ],
+  "controls": "W A S D y ratón, o pantalla táctil.",
+  "addedAt": "2026-12-22"
+}

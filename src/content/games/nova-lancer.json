@@ -1,0 +1,19 @@
+{
+  "title": "Nova Lancer",
+  "author": "tanuu5",
+  "authorUrl": "https://github.com/tanuu5",
+  "description": "Pilota un caza por el océano, un cañón y una fortaleza, con un jefe esperando en cada misión.",
+  "playUrl": "https://tanuu5.github.io/nova-lancer/",
+  "cover": "/covers/nova-lancer.webp",
+  "banner": "/banners/nova-lancer.webp",
+  "tags": [
+    "acción",
+    "arcade"
+  ],
+  "tools": [
+    "Claude Code"
+  ],
+  "controls": "W A S D o flechas, ratón, mando o pantalla táctil.",
+  "featured": true,
+  "addedAt": "2026-12-22"
+}

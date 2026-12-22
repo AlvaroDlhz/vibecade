@@ -1,0 +1,17 @@
+{
+  "title": "Grubs TD",
+  "author": "workflo17",
+  "authorUrl": "https://github.com/workflo17",
+  "description": "Coloca hormigas a lo largo del camino y acaba con los bichos antes de que lleguen a tu cesta de pícnic.",
+  "playUrl": "https://workflo17.github.io/ant-td/",
+  "cover": "/covers/grubs-td.webp",
+  "banner": "/banners/grubs-td.webp",
+  "tags": [
+    "estrategia"
+  ],
+  "tools": [
+    "Claude"
+  ],
+  "controls": "Ratón o pantalla táctil.",
+  "addedAt": "2026-12-22"
+}

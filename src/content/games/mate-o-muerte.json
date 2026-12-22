@@ -1,0 +1,20 @@
+{
+  "title": "Mate o Muerte",
+  "author": "Gentleman Programming",
+  "authorUrl": "https://github.com/Gentleman-Programming",
+  "description": "Diez niveles de tiros y saltos para recuperar la yerba mate de la galaxia. En español y para uno o dos jugadores.",
+  "playUrl": "https://gentleman-programming.github.io/mate-o-muerte/",
+  "cover": "/covers/mate-o-muerte.webp",
+  "banner": "/banners/mate-o-muerte.webp",
+  "tags": [
+    "acción",
+    "plataformas"
+  ],
+  "tools": [
+    "Claude",
+    "Codex"
+  ],
+  "controls": "W A S D o flechas, mando o pantalla táctil.",
+  "featured": true,
+  "addedAt": "2026-12-22"
+}

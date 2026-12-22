@@ -1,0 +1,17 @@
+{
+  "title": "KÖTTBULLAR METAL",
+  "author": "MichalPastier",
+  "authorUrl": "https://x.com/MichalPastier",
+  "description": "Death metal con nombres de muebles suecos: sobrevive al pogo. Premio al más gracioso de la Vibe Jam 2026.",
+  "playUrl": "https://kottbullar-metal.vercel.app",
+  "cover": "/covers/kottbullar-metal.webp",
+  "banner": "/banners/kottbullar-metal.webp",
+  "tags": [
+    "experimental",
+    "acción"
+  ],
+  "tools": [
+    "Claude Code"
+  ],
+  "addedAt": "2026-12-22"
+}
