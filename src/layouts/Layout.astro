@@ -12,7 +12,7 @@ const {
   description = 'Una galería de juegos de navegador creados vibecodeando. Juega y descubre.',
 } = Astro.props;
 
-const fullTitle = title ? `${title} · Vibecade` : 'Vibecade · Juegos hechos vibecodeando';
+const fullTitle = title ? `${title} · Vibecade` : 'Vibecade';
 const path = Astro.url.pathname;
 ---
 
@@ -28,7 +28,7 @@ const path = Astro.url.pathname;
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
-    <header class="site-header container">
+    <header class="site-header container" data-header>
       <div class="bar">
         <a class="brand" href="/" aria-label="Vibecade, inicio">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -55,6 +55,16 @@ const path = Astro.url.pathname;
     </main>
   </body>
 </html>
+
+<script>
+  // Al principio de la página la barra no tiene fondo; aparece cuando hay contenido debajo.
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const sync = (): void => {
+    header?.toggleAttribute('data-scrolled', window.scrollY > 4);
+  };
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+</script>
 
 <style>
   .skip {
@@ -92,11 +102,17 @@ const path = Astro.url.pathname;
     min-height: 56px;
     padding: 0 var(--s-3) 0 var(--s-4);
     border-radius: var(--radius);
-    background: color-mix(in srgb, var(--surface-2) 88%, transparent);
-    backdrop-filter: blur(14px);
+    transition:
+      background-color var(--smooth),
+      backdrop-filter var(--smooth);
     /* Aquí y no en .site-header: en un ancestro anularía el desenfoque. */
     view-transition-name: site-header;
     pointer-events: auto;
+  }
+
+  .site-header[data-scrolled] .bar {
+    background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+    backdrop-filter: blur(14px);
   }
 
   .brand {

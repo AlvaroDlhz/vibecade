@@ -19,4 +19,14 @@ Los juegos de muestra viven en `public/games/` y se cargan en un iframe con sand
 
 ## Licencia
 
-[MIT](LICENSE)
+El código es [MIT](LICENSE). Las ilustraciones de `public/covers/` y `public/banners/` no: son de
+[David Revoy](https://www.davidrevoy.com), con licencia
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recortadas de los originales. Son
+provisionales, para ver la galería con imágenes reales.
+
+| Juego | Original |
+| --- | --- |
+| `lluvia-de-pixeles` | [Rain City](https://www.peppercarrot.com/en/viewer/artworks__2022-12-06_Rain-City_by-David-Revoy.html) |
+| `parejas` | [Light in the Darkness](https://www.peppercarrot.com/en/viewer/artworks__2024-11-11_Light-in-the-Darkness_by-David-Revoy.html) |
+| `reflejo` | [Queen of Fire](https://www.peppercarrot.com/en/viewer/artworks__2023-05-18_Queen-of-Fire_by-David-Revoy.html) |
+| `serpentina` | [Vertical cover book four](https://www.peppercarrot.com/en/viewer/artworks__2021-01-25_vertical-cover-book-four_by-David-Revoy.html) |

@@ -3,8 +3,15 @@
   "author": "Equipo Vibecade",
   "description": "Esquiva los bloques que caen cada vez más rápido. Una partida dura lo que aguanten tus nervios.",
   "playUrl": "/games/lluvia-de-pixeles/index.html",
-  "cover": "/covers/lluvia-de-pixeles.svg",
-  "banner": "/banners/lluvia-de-pixeles.svg",
+  "cover": "/covers/lluvia-de-pixeles.webp",
+  "banner": "/banners/lluvia-de-pixeles.webp",
+  "artCredit": {
+    "title": "Rain City",
+    "author": "David Revoy",
+    "url": "https://www.peppercarrot.com/en/viewer/artworks__2022-12-06_Rain-City_by-David-Revoy.html",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
   "tags": ["arcade", "acción"],
   "tools": ["Claude Code"],
   "controls": "Flechas ← → o A / D. También puedes mover el ratón o el dedo.",

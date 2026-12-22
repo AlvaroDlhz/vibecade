@@ -3,8 +3,15 @@
   "author": "Equipo Vibecade",
   "description": "Dieciséis cartas, ocho parejas. Encuéntralas todas en el menor número de movimientos.",
   "playUrl": "/games/parejas/index.html",
-  "cover": "/covers/parejas.svg",
-  "banner": "/banners/parejas.svg",
+  "cover": "/covers/parejas.webp",
+  "banner": "/banners/parejas.webp",
+  "artCredit": {
+    "title": "Light in the Darkness",
+    "author": "David Revoy",
+    "url": "https://www.peppercarrot.com/en/viewer/artworks__2024-11-11_Light-in-the-Darkness_by-David-Revoy.html",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
   "tags": ["puzzle", "casual"],
   "tools": ["Claude Code"],
   "controls": "Clic o toque sobre las cartas.",

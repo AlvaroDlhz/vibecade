@@ -4,7 +4,8 @@ import { PANEL_HEIGHT, panelTransform } from '../lib/ring';
 
 /**
  * Anillo infinito de carátulas visto desde dentro: las del centro quedan lejos y las de los
- * lados se acercan. Los juegos se repiten hasta llenar el anillo. Geometría en src/lib/ring.ts.
+ * lados se acercan. Los juegos se repiten hasta llenar el anillo. Geometría en src/lib/ring.ts;
+ * el fondo de cuadraditos, en src/lib/mosaic.ts.
  */
 interface Props {
   games: CollectionEntry<'games'>[];
@@ -23,6 +24,7 @@ const slotOf = (index: number): number => (index > panels.length / 2 ? index - p
 {
   panels.length > 0 && (
     <section id="carrusel" class="hero" aria-label="Novedades en movimiento">
+      <canvas class="mosaic" aria-hidden="true"></canvas>
       <ul class="ring" style={`--panel-height: ${PANEL_HEIGHT}`}>
         {panels.map(({ game, copy }, index) => (
           <li
@@ -45,10 +47,14 @@ const slotOf = (index: number): number => (index > panels.length / 2 ? index - p
 }
 
 <script>
+  import { mosaic } from '../lib/mosaic';
   import { panelTransform } from '../lib/ring';
 
   const hero = document.querySelector<HTMLElement>('#carrusel');
   const panels = [...(hero?.querySelectorAll<HTMLElement>('.panel') ?? [])];
+
+  const canvas = hero?.querySelector<HTMLCanvasElement>('.mosaic');
+  if (canvas) mosaic(canvas);
 
   if (hero && panels.length > 0) {
     const total = panels.length;
@@ -118,11 +124,26 @@ const slotOf = (index: number): number => (index > panels.length / 2 ? index - p
     container-type: inline-size;
     position: relative;
     margin-top: var(--s-6);
-    overflow: clip;
+    /* Sitio para que el fondo rebase por abajo las carátulas de los lados antes de deshacerse. */
+    padding-bottom: 112px;
+    overflow-x: clip;
   }
 
   .hero[hidden] {
     display: none;
+  }
+
+  /* Sube por detrás de la barra flotante hasta el borde de la página: su altura más los dos
+     márgenes. */
+  .mosaic {
+    --rise: calc(56px + var(--s-3) + var(--s-6));
+    position: absolute;
+    left: 0;
+    top: calc(var(--rise) * -1);
+    width: 100%;
+    height: calc(100% + var(--rise));
+    image-rendering: pixelated;
+    pointer-events: none;
   }
 
   .ring {

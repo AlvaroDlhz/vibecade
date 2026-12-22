@@ -16,6 +16,16 @@ const games = defineCollection({
     cover: z.string().optional(),
     /** Imagen horizontal (16:10) para el destacado y el reproductor; si falta se usa la carátula. */
     banner: z.string().optional(),
+    /** Autoría de la ilustración de portada y banner, si no es del propio juego. */
+    artCredit: z
+      .object({
+        title: z.string().min(1),
+        author: z.string().min(1),
+        url: z.url(),
+        license: z.string().min(1),
+        licenseUrl: z.url(),
+      })
+      .optional(),
     tags: z.array(z.enum(TAGS)).min(1).max(4),
     /** Herramientas de IA con las que se hizo. */
     tools: z.array(z.string()).min(1),

@@ -15,7 +15,7 @@ interface Props {
 }
 
 const { game } = Astro.props;
-const { title, author, authorUrl, description, playUrl, cover, banner, tags, tools, controls, prompt, addedAt } =
+const { title, author, authorUrl, description, playUrl, cover, banner, artCredit, tags, tools, controls, prompt, addedAt } =
   game.data;
 ---
 
@@ -96,6 +96,23 @@ const { title, author, authorUrl, description, playUrl, cover, banner, tags, too
           <dt class="eyebrow">Etiquetas</dt>
           <dd class="tags">{tags.map((tag) => <span class="chip">{tag}</span>)}</dd>
         </div>
+        {
+          artCredit && (
+            <div>
+              <dt class="eyebrow">Ilustración</dt>
+              <dd>
+                <a href={artCredit.url} target="_blank" rel="noopener noreferrer">
+                  {artCredit.title}
+                </a>
+                , de {artCredit.author} (
+                <a href={artCredit.licenseUrl} target="_blank" rel="noopener noreferrer">
+                  {artCredit.license}
+                </a>
+                ), recortada
+              </dd>
+            </div>
+          )
+        }
       </dl>
     </div>
   </div>
