@@ -12,15 +12,12 @@ const games = (await getCollection('games')).sort(
 );
 const usedTags = TAGS.filter((tag) => games.some((game) => game.data.tags.includes(tag)));
 
-/** Un estante de novedades y uno por categoría; un juego con varias etiquetas sale en varios. */
-const shelves = [
-  { id: 'novedades', title: 'Novedades', games: games.slice(0, 12) },
-  ...usedTags.map((tag) => ({
-    id: normalize(tag),
-    title: tag,
-    games: games.filter((game) => game.data.tags.includes(tag)),
-  })),
-];
+/** Un estante por categoría; un juego con varias etiquetas sale en varios. Las novedades, en el carrusel. */
+const shelves = usedTags.map((tag) => ({
+  id: normalize(tag),
+  title: tag,
+  games: games.filter((game) => game.data.tags.includes(tag)),
+}));
 
 ---
 
