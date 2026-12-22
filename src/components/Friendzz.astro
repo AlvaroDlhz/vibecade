@@ -1,0 +1,81 @@
+---
+/**
+ * Invitación a friendzz, el chat de Alvaro, para jugar en compañía. Con `compact` es un botón;
+ * sin él, una franja. friendzz no funciona en móviles ni tabletas, así que allí no se enseña.
+ */
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const url = 'https://friendzz-gamma.vercel.app/';
+---
+
+{
+  compact ? (
+    <a class="invite btn btn-ghost" href={url} target="_blank" rel="noopener noreferrer">
+      <img src="/friendzz.webp" alt="" width="390" height="308" />
+      Queda con tus amigos en friendzz
+    </a>
+  ) : (
+    <aside class="invite banner" aria-labelledby="friendzz-titulo">
+      <img src="/friendzz.webp" alt="" width="390" height="308" loading="lazy" />
+      <div class="text">
+        <h2 id="friendzz-titulo">Juega en compañía</h2>
+        <p class="muted">
+          Queda con tus amigos en friendzz: chat, voz, vídeo y pantalla compartida mientras jugáis. Sin instalar nada.
+        </p>
+      </div>
+      <a class="btn btn-primary" href={url} target="_blank" rel="noopener noreferrer">
+        Abrir friendzz
+      </a>
+    </aside>
+  )
+}
+
+<style>
+  .invite img {
+    flex: none;
+    width: auto;
+    image-rendering: pixelated;
+  }
+
+  .banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-4) var(--s-6);
+    width: var(--bar-width);
+    margin: var(--s-12) auto 0;
+    padding: var(--s-6);
+    border-radius: var(--radius);
+    background: var(--surface-1);
+  }
+
+  .banner img {
+    height: 64px;
+  }
+
+  .text {
+    flex: 1 1 260px;
+  }
+
+  h2 {
+    font-size: var(--text-lg);
+  }
+
+  p {
+    margin: var(--s-1) 0 0;
+    font-size: var(--text-sm);
+  }
+
+  .btn img {
+    height: 22px;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .invite {
+      display: none;
+    }
+  }
+</style>

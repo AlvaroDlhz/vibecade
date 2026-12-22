@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Cover from '../../components/Cover.astro';
+import Friendzz from '../../components/Friendzz.astro';
 import Loader from '../../components/Loader.astro';
 import Layout from '../../layouts/Layout.astro';
 import { formatDate } from '../../lib/format';
@@ -53,6 +54,7 @@ const { title, author, authorUrl, description, playUrl, cover, banner, artCredit
         </svg>
         Abrir en pestaña nueva
       </a>
+      <Friendzz compact />
     </div>
 
     <div class="info">

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Carousel from '../components/Carousel.astro';
+import Friendzz from '../components/Friendzz.astro';
 import GameCard from '../components/GameCard.astro';
 import Layout from '../layouts/Layout.astro';
 import { TAGS } from '../lib/tags';
@@ -66,6 +67,8 @@ const tabs = [{ tag: '', label: 'Todos' }, ...usedTags.map((tag) => ({ tag, labe
       <p id="vacio-texto" class="muted"></p>
       <button id="limpiar" class="btn btn-ghost" type="button">Limpiar búsqueda</button>
     </div>
+
+    <Friendzz />
   </section>
 </Layout>
 
