@@ -136,7 +136,7 @@ const slotOf = (index: number): number => (index > panels.length / 2 ? index - p
   /* Sube por detrás de la barra flotante hasta el borde de la página: su altura más los dos
      márgenes. */
   .mosaic {
-    --rise: calc(56px + var(--s-3) + var(--s-6));
+    --rise: calc(var(--bar-height) + var(--s-3) + var(--s-6));
     position: absolute;
     left: 0;
     top: calc(var(--rise) * -1);

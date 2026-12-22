@@ -3,22 +3,17 @@ import { getCollection } from 'astro:content';
 import Carousel from '../components/Carousel.astro';
 import GameCard from '../components/GameCard.astro';
 import Layout from '../layouts/Layout.astro';
-import { normalize } from '../lib/format';
 import { TAGS } from '../lib/tags';
 import '../styles/gallery.css';
 
 const games = (await getCollection('games')).sort(
   (a, b) => b.data.addedAt.getTime() - a.data.addedAt.getTime(),
 );
-const usedTags = TAGS.filter((tag) => games.some((game) => game.data.tags.includes(tag)));
+/** Las categorías con juegos, y «slop» siempre. */
+const usedTags = TAGS.filter((tag) => tag === 'slop' || games.some((game) => game.data.tags.includes(tag)));
 
-/** Un estante por categoría; un juego con varias etiquetas sale en varios. Las novedades, en el carrusel. */
-const shelves = usedTags.map((tag) => ({
-  id: normalize(tag),
-  title: tag,
-  games: games.filter((game) => game.data.tags.includes(tag)),
-}));
-
+/** Pestañas de la barra de categorías; la primera enseña todos los juegos. */
+const tabs = [{ tag: '', label: 'Todos' }, ...usedTags.map((tag) => ({ tag, label: tag }))];
 ---
 
 <Layout>
@@ -37,39 +32,27 @@ const shelves = usedTags.map((tag) => ({
 
   <section class="container gallery" aria-labelledby="titulo-galeria">
     <h1 id="titulo-galeria" class="visually-hidden">Todos los juegos</h1>
-    <p id="conteo" class="count" aria-live="polite">
-      {`${games.length} ${games.length === 1 ? 'juego' : 'juegos'}`}
-    </p>
-
     {
       games.length > 0 ? (
-        <div id="consola" class="console">
-          {shelves.map((shelf, shelfIndex) => (
-            <section class="shelf" id={`cat-${shelf.id}`} data-shelf={shelf.id} aria-labelledby={`titulo-${shelf.id}`}>
-              <header class="shelf-head">
-                <h2 id={`titulo-${shelf.id}`}>{shelf.title}</h2>
-                <span class="shelf-count">{shelf.games.length}</span>
-                <div class="shelf-nav" hidden>
-                  <button type="button" data-dir="-1" aria-label={`Anteriores de ${shelf.title}`}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </button>
-                  <button type="button" data-dir="1" aria-label={`Siguientes de ${shelf.title}`}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </button>
-                </div>
-              </header>
-              <ul class="games">
-                {shelf.games.map((game, index) => (
-                  <GameCard game={game} shelf={shelf.id} selected={shelfIndex === 0 && index === 0} />
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+        <>
+          <div class="filters">
+            <div class="tabs" role="group" aria-label="Filtrar por categoría">
+              {tabs.map(({ tag, label }) => (
+                <button type="button" class="tab" data-tag={tag} aria-pressed={tag === '' ? 'true' : 'false'}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p id="conteo" class="count" aria-live="polite">
+              {`${games.length} ${games.length === 1 ? 'juego' : 'juegos'}`}
+            </p>
+          </div>
+          <ul id="juegos" class="games">
+            {games.map((game, index) => (
+              <GameCard game={game} selected={index === 0} />
+            ))}
+          </ul>
+        </>
       ) : (
         <div class="empty">
           <h3>Todavía no hay juegos</h3>
@@ -79,8 +62,8 @@ const shelves = usedTags.map((tag) => ({
     }
 
     <div id="sin-resultados" class="empty" hidden>
-      <h3>Nada coincide con tu búsqueda</h3>
-      <p class="muted">Prueba con otra palabra.</p>
+      <h3 id="vacio-titulo"></h3>
+      <p id="vacio-texto" class="muted"></p>
       <button id="limpiar" class="btn btn-ghost" type="button">Limpiar búsqueda</button>
     </div>
   </section>
@@ -91,99 +74,89 @@ const shelves = usedTags.map((tag) => ({
 
   const input = document.querySelector<HTMLInputElement>('#buscar');
   const cards = [...document.querySelectorAll<HTMLElement>('[data-game]')];
-  const shelves = [...document.querySelectorAll<HTMLElement>('[data-shelf]')];
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tab')];
   const count = document.querySelector<HTMLElement>('#conteo');
   const empty = document.querySelector<HTMLElement>('#sin-resultados');
+  const emptyTitle = document.querySelector<HTMLElement>('#vacio-titulo');
+  const emptyText = document.querySelector<HTMLElement>('#vacio-texto');
   const clear = document.querySelector<HTMLButtonElement>('#limpiar');
   const carousel = document.querySelector<HTMLElement>('#carrusel');
-  const consoleEl = document.querySelector<HTMLElement>('#consola');
+  const list = document.querySelector<HTMLElement>('#juegos');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let shownQuery = '';
+  let shownTag = '';
   let selected = cards.find((card) => card.classList.contains('is-selected'));
 
   /** Marca un juego como seleccionado: crece y muestra su título. */
   function select(card: HTMLElement | undefined, scroll = false): void {
     if (!card) return;
-    if (scroll) card.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    if (scroll) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     if (card === selected) return;
     selected = card;
     for (const other of cards) other.classList.toggle('is-selected', other === card);
   }
 
-  /** Filas de carátulas visibles, de arriba abajo. */
+  /** Filas de carátulas visibles, de arriba abajo, según cómo hayan quedado en la cuadrícula. */
   function visibleRows(): HTMLElement[][] {
-    return shelves
-      .filter((shelf) => !shelf.hidden)
-      .map((shelf) => [...shelf.querySelectorAll<HTMLElement>('[data-game]')].filter((card) => !card.hidden));
-  }
-
-  /** Las flechas de un estante solo aparecen si sus carátulas no caben en pantalla. */
-  function syncShelfNav(): void {
-    for (const shelf of shelves) {
-      const row = shelf.querySelector<HTMLElement>('.games');
-      const nav = shelf.querySelector<HTMLElement>('.shelf-nav');
-      if (row && nav) nav.hidden = row.scrollWidth <= row.clientWidth + 1;
+    const rows = new Map<number, HTMLElement[]>();
+    for (const card of cards) {
+      if (card.hidden) continue;
+      const row = rows.get(card.offsetTop);
+      if (row) row.push(card);
+      else rows.set(card.offsetTop, [card]);
     }
+    return [...rows.values()];
   }
 
-  // ----- Búsqueda -----
+  // ----- Categorías y búsqueda -----
 
-  function apply(): void {
+  function apply(tag = shownTag): void {
     const query = normalize(input?.value.trim() ?? '');
-    if (query === shownQuery) return;
+    if (query === shownQuery && tag === shownTag) return;
     shownQuery = query;
+    shownTag = tag;
 
     const update = (): void => {
-      const found = new Set<string>();
+      let found = 0;
       for (const card of cards) {
-        const show = !query || (card.dataset.search ?? '').includes(query);
-        card.hidden = !show;
-        if (show && card.dataset.id) found.add(card.dataset.id);
+        const inTag = !tag || (card.dataset.tags ?? '').split('|').includes(tag);
+        card.hidden = !inTag || !(card.dataset.search ?? '').includes(query);
+        if (!card.hidden) found += 1;
       }
-      for (const shelf of shelves) {
-        shelf.hidden = !shelf.querySelector('[data-game]:not([hidden])');
+      for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.tag === tag));
+      if (count) count.textContent = `${found} ${found === 1 ? 'juego' : 'juegos'}`;
+      if (empty) empty.hidden = found > 0;
+      if (emptyTitle) emptyTitle.textContent = query ? 'Nada coincide con tu búsqueda' : 'Todavía no hay slop';
+      if (emptyText) {
+        emptyText.textContent = query
+          ? 'Prueba con otra palabra o en otra categoría.'
+          : 'Aquí irán los juegos malos hechos con IA.';
       }
-      if (count) count.textContent = `${found.size} ${found.size === 1 ? 'juego' : 'juegos'}`;
-      if (empty) empty.hidden = found.size > 0;
+      if (clear) clear.hidden = !query;
+      if (list) list.hidden = found === 0;
       // Al buscar, los resultados ocupan el sitio del carrusel.
       if (carousel) carousel.hidden = query !== '';
-      if (consoleEl) consoleEl.hidden = found.size === 0;
       if (!selected || selected.hidden) select(visibleRows()[0]?.[0]);
-      syncShelfNav();
     };
 
     if ('startViewTransition' in document && !reducedMotion.matches) {
-      // Si llega otra búsqueda antes de terminar, la animación se cancela; el cambio se aplica igual.
+      // Si llega otro cambio antes de terminar, la animación se cancela; el cambio se aplica igual.
       document.startViewTransition(update).finished.catch(() => undefined);
     } else {
       update();
     }
   }
 
-  input?.addEventListener('input', apply);
+  for (const tab of tabs) tab.addEventListener('click', () => apply(tab.dataset.tag));
+
+  // Se busca entre todos los juegos; después se puede afinar con las pestañas.
+  input?.addEventListener('input', () => apply(''));
   clear?.addEventListener('click', () => {
     if (input) input.value = '';
-    apply();
+    apply('');
     input?.focus();
   });
-
-  window.addEventListener('resize', syncShelfNav);
-  syncShelfNav();
-
-  // ----- Flechas de cada estante -----
-
-  for (const shelf of shelves) {
-    const row = shelf.querySelector<HTMLElement>('.games');
-    for (const button of shelf.querySelectorAll<HTMLButtonElement>('.shelf-nav button')) {
-      button.addEventListener('click', () => {
-        row?.scrollBy({
-          left: Number(button.dataset.dir) * row.clientWidth * 0.8,
-          behavior: reducedMotion.matches ? 'auto' : 'smooth',
-        });
-      });
-    }
-  }
 
   // ----- Selección: como en una consola, el juego bajo el cursor o con el foco es el seleccionado -----
 
@@ -192,7 +165,7 @@ const shelves = usedTags.map((tag) => ({
     card.addEventListener('focusin', () => select(card, true));
   }
 
-  // Cruceta: izquierda/derecha dentro del estante, arriba/abajo entre estantes, Enter abre el juego.
+  // Cruceta: izquierda/derecha en la fila, arriba/abajo entre filas, Enter abre el juego.
   const MOVES: Record<string, [number, number]> = {
     ArrowLeft: [-1, 0],
     ArrowRight: [1, 0],
@@ -205,6 +178,8 @@ const shelves = usedTags.map((tag) => ({
       selected.querySelector('a')?.click();
       return;
     }
+    // En las pestañas, las flechas no mueven los juegos.
+    if (event.target instanceof Element && event.target.closest('.tabs')) return;
     const move = MOVES[event.key];
     const rows = visibleRows();
     if (!move || rows.length === 0) return;
@@ -217,7 +192,7 @@ const shelves = usedTags.map((tag) => ({
       column += move[0];
     }
     const row = rows[rowIndex];
-    if (!row) return; // Más allá del primer o último estante: la página se desplaza con normalidad.
+    if (!row) return; // Más allá del principio o del final: la página se desplaza con normalidad.
     event.preventDefault();
     const target = row[Math.min(row.length - 1, Math.max(0, column))];
     target?.querySelector('a')?.focus({ preventScroll: true });
@@ -279,13 +254,73 @@ const shelves = usedTags.map((tag) => ({
     padding-top: var(--s-6);
   }
 
+  /* Segunda barra, del mismo tamaño que la de navegación y sin fondo: las categorías a la izquierda y cuántos juegos hay a la derecha. */
+  .filters {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    width: var(--bar-width);
+    min-height: var(--bar-height);
+    margin-inline: auto;
+  }
+
+  .tabs {
+    display: flex;
+    flex: 1;
+    gap: var(--s-1);
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    flex: none;
+    min-height: 44px;
+    padding-inline: var(--s-4);
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text-muted);
+    font: 500 var(--text-sm) / 1 var(--font-body);
+    cursor: pointer;
+    transition:
+      background-color var(--smooth),
+      color var(--smooth);
+  }
+
+  .tab::first-letter {
+    text-transform: uppercase;
+  }
+
+  .tab:hover {
+    color: var(--text);
+  }
+
+  .tab[aria-pressed='true'] {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+
+  .tab:focus-visible {
+    outline-offset: -2px;
+  }
+
   .count {
-    margin-block: 0 var(--s-4);
+    flex: none;
+    margin: 0;
     font: 500 var(--text-xs) / 1 var(--font-mono);
     color: var(--text-muted);
   }
 
+  @media (max-width: 640px) {
+    .count {
+      display: none;
+    }
+  }
+
   .empty {
+    width: var(--bar-width);
+    margin: var(--s-6) auto 0;
     display: grid;
     justify-items: center;
     gap: var(--s-2);
@@ -295,7 +330,8 @@ const shelves = usedTags.map((tag) => ({
     border-radius: var(--radius);
   }
 
-  .empty[hidden] {
+  .empty[hidden],
+  .empty .btn[hidden] {
     display: none;
   }
 

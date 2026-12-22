@@ -42,6 +42,9 @@
   --fast: 140ms ease-out;
   --smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
   --page: 1840px;
+  /* Barras: más estrechas que el contenido y centradas; en pantallas pequeñas, todo el ancho. */
+  --bar-width: max(80%, min(100%, 640px));
+  --bar-height: 56px;
 
   color-scheme: dark;
 }

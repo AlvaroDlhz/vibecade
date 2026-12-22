@@ -5,12 +5,10 @@ import Cover from './Cover.astro';
 
 interface Props {
   game: CollectionEntry<'games'>;
-  /** Estante en el que aparece: un mismo juego puede estar en varios. */
-  shelf: string;
   selected?: boolean;
 }
 
-const { game, shelf, selected = false } = Astro.props;
+const { game, selected = false } = Astro.props;
 const { title, author, description, tags, tools, cover } = game.data;
 const haystack = normalize([title, author, description, ...tags, ...tools].join(' '));
 ---
@@ -22,7 +20,7 @@ const haystack = normalize([title, author, description, ...tags, ...tools].join(
   data-id={game.id}
   data-search={haystack}
   data-tags={tags.join('|')}
-  style={`view-transition-name: game-${shelf}-${game.id}`}
+  style={`view-transition-name: game-${game.id}`}
 >
   <a href={`/juego/${game.id}/`} class="link">
     <div class="cover">

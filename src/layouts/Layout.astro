@@ -141,10 +141,9 @@ const path = Astro.url.pathname;
     grid-template-columns: 1fr minmax(0, 340px) 1fr;
     align-items: center;
     gap: var(--s-4);
-    /* Más estrecha que el contenido y centrada; en pantallas pequeñas ocupa todo el disponible. */
-    width: max(80%, min(100%, 640px));
+    width: var(--bar-width);
     margin-inline: auto;
-    min-height: 56px;
+    min-height: var(--bar-height);
     padding-inline: var(--s-4);
     border-radius: var(--radius);
     transition:
