@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import Carousel from '../components/Carousel.astro';
 import GameCard from '../components/GameCard.astro';
 import Layout from '../layouts/Layout.astro';
 import { normalize } from '../lib/format';
@@ -34,6 +35,8 @@ const shelves = [
       <input id="buscar" type="search" placeholder="Buscar juegos" autocomplete="off" />
     </label>
   </Fragment>
+
+  <Carousel games={games.slice(0, 12)} />
 
   <section class="container gallery" aria-labelledby="titulo-galeria">
     <h1 id="titulo-galeria" class="visually-hidden">Todos los juegos</h1>
@@ -95,6 +98,7 @@ const shelves = [
   const count = document.querySelector<HTMLElement>('#conteo');
   const empty = document.querySelector<HTMLElement>('#sin-resultados');
   const clear = document.querySelector<HTMLButtonElement>('#limpiar');
+  const carousel = document.querySelector<HTMLElement>('#carrusel');
   const consoleEl = document.querySelector<HTMLElement>('#consola');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -145,6 +149,8 @@ const shelves = [
       }
       if (count) count.textContent = `${found.size} ${found.size === 1 ? 'juego' : 'juegos'}`;
       if (empty) empty.hidden = found.size > 0;
+      // Al buscar, los resultados ocupan el sitio del carrusel.
+      if (carousel) carousel.hidden = query !== '';
       if (consoleEl) consoleEl.hidden = found.size === 0;
       if (!selected || selected.hidden) select(visibleRows()[0]?.[0]);
       syncShelfNav();

@@ -1,0 +1,182 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { PANEL_HEIGHT, panelTransform } from '../lib/ring';
+
+/**
+ * Anillo infinito de carátulas visto desde dentro: las del centro quedan lejos y las de los
+ * lados se acercan. Los juegos se repiten hasta llenar el anillo. Geometría en src/lib/ring.ts.
+ */
+interface Props {
+  games: CollectionEntry<'games'>[];
+}
+
+const { games } = Astro.props;
+
+/** Mínimo de carátulas para que las que dan la vuelta no se vean. */
+const MIN_PANELS = 12;
+
+const copies = games.length > 0 ? Math.ceil(MIN_PANELS / games.length) : 0;
+const panels = Array.from({ length: copies }, (_, copy) => games.map((game) => ({ game, copy }))).flat();
+const slotOf = (index: number): number => (index > panels.length / 2 ? index - panels.length : index);
+---
+
+{
+  panels.length > 0 && (
+    <section id="carrusel" class="hero" aria-label="Novedades en movimiento">
+      <ul class="ring" style={`--panel-height: ${PANEL_HEIGHT}`}>
+        {panels.map(({ game, copy }, index) => (
+          <li
+            class="panel"
+            aria-hidden={copy > 0 ? 'true' : undefined}
+            style={`transform: ${panelTransform(slotOf(index))}`}
+          >
+            <a href={`/juego/${game.id}/`} aria-label={game.data.title} tabindex={copy > 0 ? -1 : undefined} draggable="false">
+              {game.data.cover ? (
+                <img src={game.data.cover} alt="" decoding="async" draggable="false" />
+              ) : (
+                <span class="fallback" aria-hidden="true">{game.data.title}</span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<script>
+  import { panelTransform } from '../lib/ring';
+
+  const hero = document.querySelector<HTMLElement>('#carrusel');
+  const panels = [...(hero?.querySelectorAll<HTMLElement>('.panel') ?? [])];
+
+  if (hero && panels.length > 0) {
+    const total = panels.length;
+    const SPEED = 0.27; // Carátulas por segundo; avanzan hacia la izquierda.
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let offset = 0;
+    let speed = reducedMotion.matches ? 0 : SPEED;
+    let hovered = false;
+    let focused = -1;
+    let frame = 0;
+    let last = 0;
+
+    /** Lleva un puesto al tramo [-total/2, total/2): lo que sale por un lado entra por el otro. */
+    const wrap = (slot: number): number => ((((slot + total / 2) % total) + total) % total) - total / 2;
+
+    const place = (): void => {
+      panels.forEach((panel, index) => {
+        panel.style.transform = panelTransform(wrap(index - offset));
+      });
+    };
+
+    const tick = (now: number): void => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const ease = 1 - Math.exp(-6 * dt);
+      const target = hovered || focused >= 0 || reducedMotion.matches ? 0 : SPEED;
+      speed += (target - speed) * ease;
+      offset += speed * dt;
+      // Con el teclado, la carátula enfocada se coloca en el centro.
+      if (focused >= 0) offset += wrap(focused - offset) * (reducedMotion.matches ? 1 : ease);
+      offset %= total;
+      place();
+      frame = requestAnimationFrame(tick);
+    };
+
+    // Solo gira mientras se ve.
+    new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (!entry?.isIntersecting) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }).observe(hero);
+
+    // Se detiene bajo el cursor para poder elegir; al tocar con el dedo sigue girando.
+    panels.forEach((panel, index) => {
+      panel.addEventListener('pointerenter', (event) => {
+        hovered = event.pointerType === 'mouse';
+      });
+      panel.addEventListener('pointerleave', () => {
+        hovered = false;
+      });
+      const link = panel.querySelector('a');
+      link?.addEventListener('focus', () => {
+        // Un clic también da el foco, pero no debe mover el anillo.
+        if (link.matches(':focus-visible')) focused = index;
+      });
+      link?.addEventListener('blur', () => {
+        focused = -1;
+      });
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    container-type: inline-size;
+    position: relative;
+    margin-top: var(--s-6);
+    overflow: clip;
+  }
+
+  .hero[hidden] {
+    display: none;
+  }
+
+  .ring {
+    --p: max(18cqw, min(25cqw, 560px), 260px);
+    position: relative;
+    height: var(--p);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Se dibujan grandes y se reducen, así las de los lados se ven nítidas. */
+  .panel {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: calc(var(--p) * var(--panel-height));
+    aspect-ratio: 3 / 4;
+    translate: -50% -50%;
+    will-change: transform;
+  }
+
+  .panel a {
+    display: block;
+    height: 100%;
+    border-radius: calc(var(--radius) * 1.5);
+    overflow: hidden;
+    background: var(--surface-1);
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: transform var(--smooth);
+  }
+
+  .panel a:hover {
+    transform: scale(1.04);
+  }
+
+  .panel a:focus-visible {
+    outline-width: 5px;
+    outline-offset: 5px;
+  }
+
+  .panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fallback {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: var(--s-6);
+    font: 700 var(--text-2xl) / 1.1 var(--font-display);
+    text-align: center;
+  }
+</style>
