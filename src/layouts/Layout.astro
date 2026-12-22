@@ -1,5 +1,7 @@
 ---
 import '@fontsource-variable/space-grotesk';
+import Cat from '../components/Cat.astro';
+import Loader from '../components/Loader.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -25,16 +27,19 @@ const path = Astro.url.pathname;
     <meta name="theme-color" content="#0a0a0b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
+    {/* La pantalla de carga solo existe si hay JavaScript, y se quita sola si algo fallase. */}
+    <script is:inline>
+      document.documentElement.dataset.loading = '';
+      setTimeout(() => delete document.documentElement.dataset.loading, 12000);
+    </script>
   </head>
   <body>
+    <Loader label="Cargando Vibecade" page />
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="site-header container" data-header>
       <div class="bar">
         <a class="brand" href="/" aria-label="Vibecade, inicio">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="4" fill="var(--accent)"></rect>
-            <path d="M7 8l5 9 5-9" fill="none" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
+          <Cat />
           <span>Vibecade</span>
         </a>
         <div class="middle">
@@ -71,6 +76,11 @@ const path = Astro.url.pathname;
 </html>
 
 <script>
+  import { load, pageProgress } from '../lib/loader';
+
+  const loader = document.querySelector<HTMLElement>('[data-loader].page');
+  if (loader) void load(loader, pageProgress());
+
   // Al principio de la página la barra no tiene fondo; aparece cuando hay contenido debajo.
   const header = document.querySelector<HTMLElement>('[data-header]');
   const sync = (): void => {
@@ -160,13 +170,13 @@ const path = Astro.url.pathname;
     text-decoration: none;
   }
 
-  .brand svg {
+  .brand :global(svg) {
     width: 24px;
     height: 24px;
     transition: transform var(--smooth);
   }
 
-  .brand:hover svg {
+  .brand:hover :global(svg) {
     transform: rotate(-8deg) scale(1.08);
   }
 

@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Cover from '../../components/Cover.astro';
+import Loader from '../../components/Loader.astro';
 import Layout from '../../layouts/Layout.astro';
 import { formatDate } from '../../lib/format';
 
@@ -36,7 +37,7 @@ const { title, author, authorUrl, description, playUrl, cover, banner, artCredit
           Jugar {title}
         </button>
       </div>
-      <p class="loading" hidden>Cargando el juego…</p>
+      <Loader label="Cargando el juego" hidden />
     </div>
 
     <div class="actions">
@@ -119,6 +120,8 @@ const { title, author, authorUrl, description, playUrl, cover, banner, artCredit
 </Layout>
 
 <script>
+  import { load } from '../../lib/loader';
+
   const player = document.querySelector<HTMLElement>('#player');
   const start = document.querySelector<HTMLButtonElement>('#start');
   const fullscreen = document.querySelector<HTMLButtonElement>('#fullscreen');
@@ -127,7 +130,7 @@ const { title, author, authorUrl, description, playUrl, cover, banner, artCredit
     const src = player?.dataset.src;
     if (!player || !src || player.querySelector('iframe')) return;
 
-    const loading = player.querySelector<HTMLElement>('.loading');
+    const loading = player.querySelector<HTMLElement>('[data-loader]');
     const frame = document.createElement('iframe');
     frame.title = document.querySelector('h1')?.textContent ?? 'Juego';
     // Los juegos externos son código de terceros: conservan su propio origen (para guardar
@@ -137,15 +140,20 @@ const { title, author, authorUrl, description, playUrl, cover, banner, artCredit
       frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-pointer-lock');
     }
     frame.allow = 'fullscreen; gamepad';
-    frame.addEventListener('load', () => {
-      if (loading) loading.hidden = true;
-      frame.focus();
-    });
+    let ready = false;
+    frame.addEventListener('load', () => (ready = true));
     frame.src = src;
 
     player.querySelector('.poster')?.remove();
-    if (loading) loading.hidden = false;
     player.append(frame);
+    if (!loading) return;
+    loading.hidden = false;
+    // El navegador no dice cuánto falta para que cargue un juego: el avance es una estimación que
+    // se va frenando y solo pasa del 90 % cuando ha terminado de verdad.
+    const started = performance.now();
+    void load(loading, () => (ready ? 1 : 0.9 * (1 - Math.exp((started - performance.now()) / 1500)))).then(() =>
+      frame.focus(),
+    );
   }
 
   start?.addEventListener('click', launch);
@@ -223,19 +231,6 @@ const { title, author, authorUrl, description, playUrl, cover, banner, artCredit
     min-height: 56px;
     padding-inline: var(--s-8);
     font-size: var(--text-md);
-  }
-
-  .loading {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    color: var(--text-muted);
-    font-size: var(--text-sm);
-  }
-
-  .loading[hidden] {
-    display: none;
   }
 
   .actions {
